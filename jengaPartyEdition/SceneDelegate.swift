@@ -1,8 +1,8 @@
 //
-//  SceneDelegate.swift
-//  jengaPartyEdition
-//
-//  Created by Michael Garza on 7/7/26.
+// Names:
+// EIDs:
+// Course: 371L
+// Description:
 //
 
 import UIKit
