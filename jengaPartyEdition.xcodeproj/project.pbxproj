@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4C7B3539300576BD00A51650 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 4C7B3538300576BD00A51650 /* FirebaseAuth */; };
-		4C7B353B300576BD00A51650 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4C7B353A300576BD00A51650 /* FirebaseCore */; };
-		4C7B353D300576BD00A51650 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4C7B353C300576BD00A51650 /* FirebaseFirestore */; };
+		91BE864E30057E0D0027FE34 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 91BE864D30057E0D0027FE34 /* FirebaseAuth */; };
+		91BE865030057E0D0027FE34 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 91BE864F30057E0D0027FE34 /* FirebaseCore */; };
+		91BE865230057E0D0027FE34 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 91BE865130057E0D0027FE34 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,9 +42,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4C7B353B300576BD00A51650 /* FirebaseCore in Frameworks */,
-				4C7B3539300576BD00A51650 /* FirebaseAuth in Frameworks */,
-				4C7B353D300576BD00A51650 /* FirebaseFirestore in Frameworks */,
+				91BE865030057E0D0027FE34 /* FirebaseCore in Frameworks */,
+				91BE864E30057E0D0027FE34 /* FirebaseAuth in Frameworks */,
+				91BE865230057E0D0027FE34 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -87,9 +87,9 @@
 			);
 			name = jengaPartyEdition;
 			packageProductDependencies = (
-				4C7B3538300576BD00A51650 /* FirebaseAuth */,
-				4C7B353A300576BD00A51650 /* FirebaseCore */,
-				4C7B353C300576BD00A51650 /* FirebaseFirestore */,
+				91BE864D30057E0D0027FE34 /* FirebaseAuth */,
+				91BE864F30057E0D0027FE34 /* FirebaseCore */,
+				91BE865130057E0D0027FE34 /* FirebaseFirestore */,
 			);
 			productName = jengaPartyEdition;
 			productReference = 4C9C61B12FFD8F2700357A10 /* jengaPartyEdition.app */;
@@ -120,7 +120,7 @@
 			mainGroup = 4C9C61A82FFD8F2700357A10;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				4C7B3537300576BD00A51650 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				91BE864C30057E0D0027FE34 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4C9C61B22FFD8F2700357A10 /* Products */;
@@ -158,7 +158,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = jengaPartyEdition/jengaPartyEdition.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q79232T3YB;
@@ -191,7 +190,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = jengaPartyEdition/jengaPartyEdition.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = Q79232T3YB;
@@ -364,7 +362,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		4C7B3537300576BD00A51650 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+		91BE864C30057E0D0027FE34 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
 			requirement = {
@@ -375,19 +373,19 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		4C7B3538300576BD00A51650 /* FirebaseAuth */ = {
+		91BE864D30057E0D0027FE34 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4C7B3537300576BD00A51650 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 91BE864C30057E0D0027FE34 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
 		};
-		4C7B353A300576BD00A51650 /* FirebaseCore */ = {
+		91BE864F30057E0D0027FE34 /* FirebaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4C7B3537300576BD00A51650 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 91BE864C30057E0D0027FE34 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
 		};
-		4C7B353C300576BD00A51650 /* FirebaseFirestore */ = {
+		91BE865130057E0D0027FE34 /* FirebaseFirestore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4C7B3537300576BD00A51650 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 91BE864C30057E0D0027FE34 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
 		};
 /* End XCSwiftPackageProductDependency section */

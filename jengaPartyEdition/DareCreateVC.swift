@@ -1,29 +1,51 @@
 //
-// Names:
-// EIDs:
+// Names: Zoe Yu,
+// EIDs: hy7283,
 // Course: 371L
 // Description: 
 //
 
 import UIKit
+import FirebaseFirestore
+import FirebaseAuth
 
-class DareCreateVC: UIViewController {
+class DareCreateVC: UIViewController, UITabBarDelegate, UITableViewDataSource {
+    var dareList:[DareObject] = []
+    let db = Firestore.firestore()
+    var userID = ""
+    let dareId = "dare"
+    
+    //creating box
+    var createBox:String = ""
+    var iconSelection = -1
+    var timedToggle = false
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return dareList.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: dareId, for: indexPath)
+        let currentDare = dareList[indexPath.row]
+        var content = cell.defaultContentConfiguration()
+        content.text = currentDare.description
+        // stylize, put associated icon
+        cell.contentConfiguration = content
+        return cell
+    }
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    func dareCreate() { //Place holder
+        var newDare = DareObject(description: createBox, icon: iconSelection, timed: timedToggle)
+        dareList.append(newDare)
+        timedToggle = false
+        //table.reloadData()
     }
-    */
-
+    
+    
 }

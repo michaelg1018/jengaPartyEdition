@@ -1,6 +1,6 @@
 //
-// Names:
-// EIDs:
+// Names: Zoe Yu,
+// EIDs: hy7283,
 // Course: 371L
 // Description:
 //
