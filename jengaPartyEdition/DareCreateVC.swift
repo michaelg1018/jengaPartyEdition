@@ -1,6 +1,6 @@
 //
-// Names: Zoe Yu,
-// EIDs: hy7283,
+// Names: Zoe Yu, Michael Garza, Jaylen Mosley, Joquin Pena
+// EIDs: hy7283, mag22743, jam28528, jap8338
 // Course: 371L
 // Description: 
 //
