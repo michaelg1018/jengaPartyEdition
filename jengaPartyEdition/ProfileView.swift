@@ -1,0 +1,75 @@
+import SwiftUI
+
+struct ProfileView: View {
+    private let stats: [(String, String, Color)] = [
+        ("12", "Games won", JColor.cyan),
+        ("48%", "Win rate", JColor.green),
+        ("37", "Dares done", JColor.yellow),
+        ("5", "Towers toppled", JColor.pinkLight)
+    ]
+
+    var body: some View {
+        ZStack {
+            JColor.bgMenu.ignoresSafeArea()
+
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    BackHeader(title: "Profile")
+                    Text("Sign out").font(jFont(13)).foregroundColor(JColor.pinkLight)
+                }
+
+                HStack(spacing: 14) {
+                    Text("S").font(jFont(26, .bold)).foregroundColor(.white)
+                        .frame(width: 60, height: 60)
+                        .background(RoundedRectangle(cornerRadius: 18).fill(JColor.purple))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Sam").font(jFont(20, .bold)).foregroundColor(.white)
+                        Text("@sam · joined Apr 2026").font(jFont(12.5)).foregroundColor(JColor.textSecondary)
+                    }
+                }
+                .padding(.top, 18)
+
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(stats, id: \.0) { s in
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(s.0).font(jFont(24, .bold)).foregroundColor(s.2)
+                            Text(s.1).font(jFont(11.5)).foregroundColor(JColor.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(13)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card))
+                    }
+                }
+                .padding(.top, 18)
+
+                SectionLabel(text: "MY DARES").padding(.top, 18).padding(.bottom, 9)
+
+                HStack(spacing: 11) {
+                    Text("✍️").frame(width: 38, height: 38)
+                        .background(RoundedRectangle(cornerRadius: 11).fill(JColor.card2))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("8 custom dares").font(jFont(14.5)).foregroundColor(Color(hex: "eeeeee"))
+                        Text("Reused in every party you host").font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
+                    }
+                    Spacer()
+                    Text("›").font(jFont(18, .bold)).foregroundColor(JColor.textSecondary)
+                }
+                .padding(13)
+                .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card))
+
+                Spacer()
+
+                HStack(spacing: 7) {
+                    Text("☁").font(.system(size: 12))
+                    Text("Stats & dares synced via Firebase").font(jFont(11))
+                }
+                .foregroundColor(Color(hex: "6a7a86")).frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
+        }
+    }
+}
+
+#Preview {
+    ProfileView()
+}
