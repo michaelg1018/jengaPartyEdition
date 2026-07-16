@@ -1,0 +1,56 @@
+import SwiftUI
+
+struct PullView: View {
+    var body: some View {
+        ZStack {
+            JColor.bg.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                Text("Hold it level").font(jFont(22, .bold)).foregroundColor(.white)
+                Text("Your phone is the block in row 6.\nKeep it flat, then move the whole phone right.")
+                    .font(jFont(13)).foregroundColor(JColor.textSecondary)
+                    .multilineTextAlignment(.center).padding(.top, 3)
+
+                ZStack {
+                    Circle().fill(Color(hex: "0e1019"))
+                    Circle().stroke(Color(hex: "2e3a5a"), lineWidth: 2)
+                    Rectangle().fill(Color.white.opacity(0.14)).frame(width: 1.5)
+                    Rectangle().fill(Color.white.opacity(0.14)).frame(height: 1.5)
+                    Circle().stroke(JColor.cyan, style: StrokeStyle(lineWidth: 2, dash: [4])).frame(width: 62, height: 62)
+                    Circle().fill(JColor.green).frame(width: 50, height: 50).offset(x: 9, y: 6)
+                        .shadow(color: JColor.green.opacity(0.55), radius: 8)
+                }
+                .frame(width: 200, height: 200)
+                .padding(.top, 18)
+
+                Text("Steady ✓ · tilt 1.2°").font(jFont(16, .bold)).foregroundColor(JColor.green).padding(.top, 14)
+
+                Spacer()
+
+                VStack(spacing: 7) {
+                    HStack {
+                        Text("Move your whole phone right").font(jFont(12)).foregroundColor(JColor.textSecondary)
+                        Spacer()
+                        Text("62% out").font(jFont(12)).foregroundColor(JColor.cyan)
+                    }
+                    ZStack(alignment: .leading) {
+                        RoundedRectangle(cornerRadius: 14).fill(Color(hex: "0e1019"))
+                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2e3a5a"), lineWidth: 1))
+                        HStack {
+                            Spacer()
+                            Text("›››").font(jFont(19, .bold)).foregroundColor(JColor.cyan).padding(.trailing, 12)
+                        }
+                        RoundedRectangle(cornerRadius: 9).fill(Color(hex: "eef6ff")).frame(width: 34, height: 50).offset(x: 120)
+                    }
+                    .frame(height: 62)
+                    Text("Don't touch the screen — glide the device itself").font(jFont(11.5)).foregroundColor(JColor.textMuted)
+                }
+            }
+            .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 22)
+        }
+    }
+}
+
+#Preview {
+    PullView()
+}
