@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct TitleView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -34,9 +36,14 @@ struct TitleView: View {
             }
             .padding(.horizontal, 24)
         }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            flow.show(.login)
+        }
     }
 }
 
 #Preview {
     TitleView()
+        .environmentObject(PartyFlow())
 }

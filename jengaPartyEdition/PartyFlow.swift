@@ -1,0 +1,40 @@
+import SwiftUI
+
+enum PartyScreen: Hashable {
+    case login
+    case home
+    case profile
+    case leaderboard
+    case settings
+    case joinCode
+    case hostLobby
+    case guestLobby
+    case gameSetup
+    case dareCustom
+    case game
+    case waiting
+    case pull
+    case darePopup
+    case roundOver
+    case nextRound
+    case spectator
+    case results
+}
+
+final class PartyFlow: ObservableObject {
+    @Published var path: [PartyScreen] = []
+
+    func show(_ screen: PartyScreen) {
+        path.append(screen)
+    }
+
+    func back() {
+        if !path.isEmpty {
+            path.removeLast()
+        }
+    }
+
+    func restart() {
+        path.removeAll()
+    }
+}

@@ -1,0 +1,41 @@
+import SwiftUI
+
+struct PartyRootView: View {
+    @StateObject private var flow = PartyFlow()
+
+    var body: some View {
+        NavigationStack(path: $flow.path) {
+            TitleView()
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: PartyScreen.self) { screen in
+                    destination(screen)
+                        .toolbar(.hidden, for: .navigationBar)
+                }
+        }
+        .environmentObject(flow)
+    }
+
+    @ViewBuilder
+    private func destination(_ screen: PartyScreen) -> some View {
+        switch screen {
+        case .login: LoginView()
+        case .home: HomeView()
+        case .profile: ProfileView()
+        case .leaderboard: LeaderboardView()
+        case .settings: SettingsView()
+        case .joinCode: JoinCodeView()
+        case .hostLobby: LobbyHostView()
+        case .guestLobby: LobbyGuestView()
+        case .gameSetup: GameSetupView()
+        case .dareCustom: DareCustomView()
+        case .game: GameView()
+        case .waiting: WaitingView()
+        case .pull: PullView()
+        case .darePopup: DarePopupView()
+        case .roundOver: RoundOverView()
+        case .nextRound: NextRoundView()
+        case .spectator: SpectatorView()
+        case .results: ResultsView()
+        }
+    }
+}

@@ -4,7 +4,7 @@ import SwiftUI
 struct jengaPartyEditionApp: App {
     var body: some Scene {
         WindowGroup {
-            TitleView()
+            PartyRootView()
         }
     }
 }
