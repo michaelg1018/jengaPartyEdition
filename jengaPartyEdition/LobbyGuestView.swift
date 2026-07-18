@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LobbyGuestView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -30,6 +32,7 @@ struct LobbyGuestView: View {
                     Text("You're Ready ✓").font(jFont(17, .bold)).foregroundColor(Color(hex: "06301a"))
                         .frame(maxWidth: .infinity).padding(14)
                         .background(RoundedRectangle(cornerRadius: 16).fill(JColor.green))
+                        .onTapGesture { flow.show(.waiting) }
                 }
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 20)
@@ -39,4 +42,5 @@ struct LobbyGuestView: View {
 
 #Preview {
     LobbyGuestView()
+        .environmentObject(PartyFlow())
 }

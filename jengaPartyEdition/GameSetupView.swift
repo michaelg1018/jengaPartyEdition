@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct GameSetupView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -27,10 +29,12 @@ struct GameSetupView: View {
                 .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card)
                     .overlay(RoundedRectangle(cornerRadius: 14).stroke(JColor.yellow, lineWidth: 1.5)))
                 .padding(.top, 16)
+                .contentShape(Rectangle())
+                .onTapGesture { flow.show(.dareCustom) }
 
                 Spacer()
 
-                ChunkyButton(title: "Start Game ›")
+                ChunkyButton(title: "Start Game ›", action: { flow.show(.game) })
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 18)
         }
@@ -47,4 +51,5 @@ struct GameSetupView: View {
 
 #Preview {
     GameSetupView()
+        .environmentObject(PartyFlow())
 }

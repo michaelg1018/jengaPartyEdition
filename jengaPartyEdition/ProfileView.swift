@@ -8,6 +8,8 @@ struct ProfileView: View {
         ("5", "Towers toppled", JColor.pinkLight)
     ]
 
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -41,6 +43,8 @@ struct ProfileView: View {
                     }
                 }
                 .padding(.top, 18)
+                .contentShape(Rectangle())
+                .onTapGesture { flow.show(.leaderboard) }
 
                 SectionLabel(text: "MY DARES").padding(.top, 18).padding(.bottom, 9)
 
@@ -72,4 +76,5 @@ struct ProfileView: View {
 
 #Preview {
     ProfileView()
+        .environmentObject(PartyFlow())
 }

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct JoinCodeView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -24,7 +26,7 @@ struct JoinCodeView: View {
 
                 Spacer()
 
-                ChunkyButton(title: "Join Party ›", color: JColor.cyan, shadow: JColor.cyanShadow, textColor: JColor.cyanDark)
+                ChunkyButton(title: "Join Party ›", color: JColor.cyan, shadow: JColor.cyanShadow, textColor: JColor.cyanDark, action: { flow.show(.guestLobby) })
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 24)
         }
@@ -42,4 +44,5 @@ struct JoinCodeView: View {
 
 #Preview {
     JoinCodeView()
+        .environmentObject(PartyFlow())
 }

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LobbyHostView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -36,7 +38,7 @@ struct LobbyHostView: View {
                         .frame(maxWidth: .infinity).padding(11)
                         .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card)
                             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2c2c3c"), lineWidth: 1)))
-                    ChunkyButton(title: "Set Up Game ›")
+                    ChunkyButton(title: "Set Up Game ›", action: { flow.show(.gameSetup) })
                 }
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 20)
@@ -46,4 +48,5 @@ struct LobbyHostView: View {
 
 #Preview {
     LobbyHostView()
+        .environmentObject(PartyFlow())
 }
