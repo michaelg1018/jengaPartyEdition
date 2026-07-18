@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SpectatorView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -34,6 +36,7 @@ struct SpectatorView: View {
                 Text("Keep watching").font(jFont(15)).foregroundColor(Color(hex: "cfd0e0"))
                     .frame(maxWidth: .infinity).padding(14)
                     .background(RoundedRectangle(cornerRadius: 16).fill(JColor.card))
+                    .onTapGesture { flow.show(.results) }
             }
             .padding(.horizontal, 20).padding(.top, 58).padding(.bottom, 18)
         }
@@ -48,4 +51,5 @@ struct SpectatorView: View {
 
 #Preview {
     SpectatorView()
+        .environmentObject(PartyFlow())
 }

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ResultsView: View {
+    @EnvironmentObject var flow: PartyFlow
     private let standings: [(String, String)] = [("2nd", "Priya"), ("3rd", "Leo"), ("4th", "Sam")]
 
     var body: some View {
@@ -40,7 +41,8 @@ struct ResultsView: View {
                     Text("Home").font(jFont(15)).foregroundColor(Color(hex: "cfd0e0"))
                         .frame(maxWidth: .infinity).padding(14)
                         .background(RoundedRectangle(cornerRadius: 16).fill(JColor.card))
-                    ChunkyButton(title: "Play Again ↺")
+                        .onTapGesture { flow.restart() }
+                    ChunkyButton(title: "Play Again ↺", action: { flow.show(.game) })
                 }
             }
             .padding(.horizontal, 20).padding(.top, 50).padding(.bottom, 22)
@@ -50,4 +52,5 @@ struct ResultsView: View {
 
 #Preview {
     ResultsView()
+        .environmentObject(PartyFlow())
 }

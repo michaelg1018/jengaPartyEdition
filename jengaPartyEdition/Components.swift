@@ -66,10 +66,13 @@ struct SectionLabel: View {
 }
 
 struct BackHeader: View {
+    @EnvironmentObject var flow: PartyFlow
     var title: String
     var body: some View {
         HStack(spacing: 12) {
             Text("‹").font(jFont(18)).foregroundColor(Color(hex: "8a8a99"))
+                .contentShape(Rectangle())
+                .onTapGesture { flow.back() }
             Text(title).font(jFont(22, .bold)).foregroundColor(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

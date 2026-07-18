@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct RoundOverView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -35,7 +37,7 @@ struct RoundOverView: View {
 
                 Spacer()
 
-                ChunkyButton(title: "Next Round ›")
+                ChunkyButton(title: "Next Round ›", action: { flow.show(.nextRound) })
             }
             .padding(.horizontal, 20).padding(.top, 40).padding(.bottom, 18)
         }
@@ -53,4 +55,5 @@ struct RoundOverView: View {
 
 #Preview {
     RoundOverView()
+        .environmentObject(PartyFlow())
 }

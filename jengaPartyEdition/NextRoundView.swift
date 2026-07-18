@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct NextRoundView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -26,6 +28,7 @@ struct NextRoundView: View {
                     Text("I'm Ready").font(jFont(17, .bold)).foregroundColor(JColor.cyanDark)
                         .frame(maxWidth: .infinity).padding(14)
                         .background(RoundedRectangle(cornerRadius: 16).fill(JColor.cyan))
+                        .onTapGesture { flow.show(.game) }
                 }
             }
             .padding(.horizontal, 20).padding(.top, 40).padding(.bottom, 20)
@@ -35,4 +38,5 @@ struct NextRoundView: View {
 
 #Preview {
     NextRoundView()
+        .environmentObject(PartyFlow())
 }

@@ -62,4 +62,5 @@ struct DareCustomView: View {
 
 #Preview {
     DareCustomView()
+        .environmentObject(PartyFlow())
 }
