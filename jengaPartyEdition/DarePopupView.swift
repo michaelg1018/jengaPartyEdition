@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct DarePopupView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -26,10 +28,11 @@ struct DarePopupView: View {
 
                 Text("seconds left").font(jFont(11)).foregroundColor(Color(hex: "7a7a88")).padding(.top, 8)
 
-                ChunkyButton(title: "Did it! ✓", color: JColor.green, shadow: JColor.greenShadow, textColor: Color(hex: "06301a"))
+                ChunkyButton(title: "Did it! ✓", color: JColor.green, shadow: JColor.greenShadow, textColor: Color(hex: "06301a"), action: { flow.show(.roundOver) })
                     .padding(.top, 20)
 
                 Text("I pass 😬 — I'm out").font(jFont(14)).foregroundColor(JColor.pinkLight).padding(.top, 10)
+                    .onTapGesture { flow.show(.spectator) }
             }
             .padding(24)
             .background(RoundedRectangle(cornerRadius: 24).fill(Color(hex: "1c1c27"))
@@ -41,4 +44,5 @@ struct DarePopupView: View {
 
 #Preview {
     DarePopupView()
+        .environmentObject(PartyFlow())
 }

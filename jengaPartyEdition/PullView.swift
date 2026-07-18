@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct PullView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -48,9 +50,12 @@ struct PullView: View {
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 22)
         }
+        .contentShape(Rectangle())
+        .onTapGesture { flow.show(.darePopup) }
     }
 }
 
 #Preview {
     PullView()
+        .environmentObject(PartyFlow())
 }

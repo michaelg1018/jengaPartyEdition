@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct GameView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -33,7 +35,7 @@ struct GameView: View {
                 .background(RoundedRectangle(cornerRadius: 13).fill(JColor.card))
                 .padding(.top, 16)
 
-                ChunkyButton(title: "Pull a Block ▸")
+                ChunkyButton(title: "Pull a Block ▸", action: { flow.show(.pull) })
                     .padding(.top, 10)
             }
             .padding(.horizontal, 18)
@@ -58,4 +60,5 @@ struct GameView: View {
 
 #Preview {
     GameView()
+        .environmentObject(PartyFlow())
 }

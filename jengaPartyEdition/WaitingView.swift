@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct WaitingView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -38,9 +40,12 @@ struct WaitingView: View {
             }
             .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 18)
         }
+        .contentShape(Rectangle())
+        .onTapGesture { flow.show(.game) }
     }
 }
 
 #Preview {
     WaitingView()
+        .environmentObject(PartyFlow())
 }
