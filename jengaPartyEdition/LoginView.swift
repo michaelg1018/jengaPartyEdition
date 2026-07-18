@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LoginView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -40,9 +42,9 @@ struct LoginView: View {
                 .padding(.horizontal, 14).padding(.vertical, 12)
                 .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
 
-                ChunkyButton(title: "Create Account").padding(.top, 18)
+                ChunkyButton(title: "Create Account", action: { flow.show(.home) }).padding(.top, 18)
 
-                Button(action: {}) {
+                Button(action: { flow.show(.home) }) {
                     Text(" Sign in with Apple")
                         .font(jFont(15, .bold)).foregroundColor(.black)
                         .frame(maxWidth: .infinity).padding(.vertical, 13)
@@ -78,4 +80,5 @@ struct LoginView: View {
 
 #Preview {
     LoginView()
+        .environmentObject(PartyFlow())
 }

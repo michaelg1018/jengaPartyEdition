@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct HomeView: View {
+    @EnvironmentObject var flow: PartyFlow
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -19,6 +21,8 @@ struct HomeView: View {
                     Text("👤")
                         .frame(width: 38, height: 38)
                         .overlay(Circle().stroke(Color(hex: "3a3a46"), lineWidth: 1.5))
+                        .contentShape(Rectangle())
+                        .onTapGesture { flow.show(.profile) }
                 }
 
                 bigCard(title: "Host a Party",
@@ -26,18 +30,23 @@ struct HomeView: View {
                         color: JColor.pink, shadow: JColor.pinkShadow,
                         titleColor: .white, subColor: Color(hex: "ffd9ea"))
                     .padding(.top, 18)
+                    .contentShape(Rectangle())
+                    .onTapGesture { flow.show(.hostLobby) }
 
                 bigCard(title: "Join a Party",
                         subtitle: "Enter a 4-letter code",
                         color: JColor.cyan, shadow: JColor.cyanShadow,
                         titleColor: JColor.cyanDark, subColor: Color(hex: "0a4a5c"))
                     .padding(.top, 14)
+                    .contentShape(Rectangle())
+                    .onTapGesture { flow.show(.joinCode) }
 
                 Spacer()
 
                 HStack(spacing: 10) {
                     smallTile("How to Play")
                     smallTile("⚙ Settings")
+                        .onTapGesture { flow.show(.settings) }
                 }
             }
             .padding(.horizontal, 20)
@@ -77,4 +86,5 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        .environmentObject(PartyFlow())
 }
