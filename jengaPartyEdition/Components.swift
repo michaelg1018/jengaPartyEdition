@@ -8,7 +8,7 @@ struct ChunkyButton: View {
     var action: () -> Void = {}
 
     var body: some View {
-        Button(action: action) {
+        Button(action: { Haptics.tap(); action() }) {
             Text(title)
                 .font(jFont(19, .bold))
                 .foregroundColor(textColor)

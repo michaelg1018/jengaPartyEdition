@@ -28,6 +28,7 @@
 		850F72F3FE841BE39C2D4218 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68386CD5F9180B10DB9872BC /* ResultsView.swift */; };
 		9377046EC1174155619F9875 /* NextRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 785186DE7BE1DD8F0610F387 /* NextRoundView.swift */; };
 		B2481A797C44E580C02467E0 /* SpectatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBBF131277A9E8C5411A06C /* SpectatorView.swift */; };
+		C97B9F1594251381AF4E184E /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B015F41518287E7CF85B0D11 /* Haptics.swift */; };
 		D779A20CC14612D8770B148A /* JoinCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */; };
 		D8D134157F1009B0E34A4631 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E588064662564A0B1219BD58 /* GameView.swift */; };
 		DADC0262D1E022BF73D23998 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D51F7714F1B0B1D8D9943AB /* SettingsView.swift */; };
@@ -56,6 +57,7 @@
 		9296E8DA7F8468CEBCC2BFE3 /* LobbyGuestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyGuestView.swift; sourceTree = "<group>"; };
 		95C361290E1D1185418C0D72 /* DarePopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DarePopupView.swift; sourceTree = "<group>"; };
 		9AE74E6C5356D0A036C5F1A5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B015F41518287E7CF85B0D11 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		B4CE51D200D921F99CA76D27 /* DareCustomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DareCustomView.swift; sourceTree = "<group>"; };
 		BAFC1552CFE1254D75BA310F /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		BB4FB23D2A72CB43FC4CF739 /* RoundOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundOverView.swift; sourceTree = "<group>"; };
@@ -96,6 +98,7 @@
 				529B38714E7E9D85BACDF0CB /* GameSetupView.swift */,
 				E588064662564A0B1219BD58 /* GameView.swift */,
 				82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */,
+				B015F41518287E7CF85B0D11 /* Haptics.swift */,
 				7F350F499E980C28509F6C25 /* HomeView.swift */,
 				3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */,
 				EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */,
@@ -193,6 +196,7 @@
 				57FDD60AB99D7CC05773A206 /* DarePopupView.swift in Sources */,
 				65405CF311D6625D89364799 /* GameSetupView.swift in Sources */,
 				D8D134157F1009B0E34A4631 /* GameView.swift in Sources */,
+				C97B9F1594251381AF4E184E /* Haptics.swift in Sources */,
 				5FE190E09FE3AA9921724880 /* HomeView.swift in Sources */,
 				D779A20CC14612D8770B148A /* JoinCodeView.swift in Sources */,
 				3CE046AE99BEDD60F8B20B72 /* LeaderboardView.swift in Sources */,
