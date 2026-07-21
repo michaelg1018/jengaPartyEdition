@@ -11,6 +11,7 @@
 		010206CDF811FFDE6147605A /* PartyFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE179DE3B09A11DBF61E177 /* PartyFlow.swift */; };
 		03F3064F0E204E014596E2AC /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463481ECDBD4B10B9E1478A5 /* TitleView.swift */; };
 		0F657439394B748E06D9D83F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2533962EC17DF8B60CC0874E /* Assets.xcassets */; };
+		1084898A968C2AB003F986C5 /* PartySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC5FADFD3F97461712BDA83 /* PartySettings.swift */; };
 		14C0084BDA34F5345FE13459 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */; };
 		33637D9D1E51BC33B921E6E4 /* jengaPartyEditionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */; };
 		352CED491D8A6A60E1C46ECF /* LobbyHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */; };
@@ -38,6 +39,7 @@
 /* Begin PBXFileReference section */
 		1CBBF131277A9E8C5411A06C /* SpectatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpectatorView.swift; sourceTree = "<group>"; };
 		2533962EC17DF8B60CC0874E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2AC5FADFD3F97461712BDA83 /* PartySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySettings.swift; sourceTree = "<group>"; };
 		3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jengaPartyEditionApp.swift; sourceTree = "<group>"; };
 		44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyHostView.swift; sourceTree = "<group>"; };
 		463481ECDBD4B10B9E1478A5 /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
@@ -104,6 +106,7 @@
 				785186DE7BE1DD8F0610F387 /* NextRoundView.swift */,
 				DDE179DE3B09A11DBF61E177 /* PartyFlow.swift */,
 				6CADDFA33EF9E7C3537C1CDF /* PartyRootView.swift */,
+				2AC5FADFD3F97461712BDA83 /* PartySettings.swift */,
 				BAFC1552CFE1254D75BA310F /* ProfileView.swift */,
 				BDF62806D24BB995240971B2 /* PullView.swift */,
 				68386CD5F9180B10DB9872BC /* ResultsView.swift */,
@@ -199,6 +202,7 @@
 				9377046EC1174155619F9875 /* NextRoundView.swift in Sources */,
 				010206CDF811FFDE6147605A /* PartyFlow.swift in Sources */,
 				0002E4A01F5FEC738CFFE32E /* PartyRootView.swift in Sources */,
+				1084898A968C2AB003F986C5 /* PartySettings.swift in Sources */,
 				5C3343C78062219CE983B24F /* ProfileView.swift in Sources */,
 				FF477D67890F80B88D3F34AA /* PullView.swift in Sources */,
 				850F72F3FE841BE39C2D4218 /* ResultsView.swift in Sources */,

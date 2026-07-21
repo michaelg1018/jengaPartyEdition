@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PartyRootView: View {
     @StateObject private var flow = PartyFlow()
+    @StateObject private var settings = PartySettings()
 
     var body: some View {
         NavigationStack(path: $flow.path) {
@@ -13,6 +14,7 @@ struct PartyRootView: View {
                 }
         }
         .environmentObject(flow)
+        .environmentObject(settings)
     }
 
     @ViewBuilder
