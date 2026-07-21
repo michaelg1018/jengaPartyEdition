@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var settings: PartySettings
 
     var body: some View {
@@ -10,6 +11,8 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 12) {
                     Text("‹").font(jFont(18)).foregroundColor(Color(hex: "8a8a99"))
+                        .contentShape(Rectangle())
+                        .onTapGesture { flow.back() }
                     Text("Settings").font(jFont(22, .bold)).foregroundColor(.white)
                 }
 
