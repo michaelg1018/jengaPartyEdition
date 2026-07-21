@@ -2,6 +2,11 @@ import SwiftUI
 
 struct PullView: View {
     @EnvironmentObject var flow: PartyFlow
+    @StateObject private var sensor = PullSensor()
+
+    private var bubbleShift: Double {
+        min(sensor.tiltDegrees * 2.5, 55)
+    }
 
     var body: some View {
         ZStack {
@@ -19,13 +24,19 @@ struct PullView: View {
                     Rectangle().fill(Color.white.opacity(0.14)).frame(width: 1.5)
                     Rectangle().fill(Color.white.opacity(0.14)).frame(height: 1.5)
                     Circle().stroke(JColor.cyan, style: StrokeStyle(lineWidth: 2, dash: [4])).frame(width: 62, height: 62)
-                    Circle().fill(JColor.green).frame(width: 50, height: 50).offset(x: 9, y: 6)
-                        .shadow(color: JColor.green.opacity(0.55), radius: 8)
+                    Circle().fill(sensor.isLevel ? JColor.green : JColor.pinkLight).frame(width: 50, height: 50)
+                        .offset(x: bubbleShift, y: bubbleShift * 0.6)
+                        .shadow(color: (sensor.isLevel ? JColor.green : JColor.pinkLight).opacity(0.55), radius: 8)
                 }
                 .frame(width: 200, height: 200)
                 .padding(.top, 18)
 
-                Text("Steady ✓ · tilt 1.2°").font(jFont(16, .bold)).foregroundColor(JColor.green).padding(.top, 14)
+                Text(sensor.isLevel
+                     ? "Steady ✓ · tilt \(String(format: "%.1f", sensor.tiltDegrees))°"
+                     : "Too tilted · \(String(format: "%.1f", sensor.tiltDegrees))°")
+                    .font(jFont(16, .bold))
+                    .foregroundColor(sensor.isLevel ? JColor.green : JColor.pinkLight)
+                    .padding(.top, 14)
 
                 Spacer()
 
@@ -52,6 +63,8 @@ struct PullView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { flow.show(.darePopup) }
+        .onAppear { sensor.start() }
+        .onDisappear { sensor.stop() }
     }
 }
 
