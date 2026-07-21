@@ -25,7 +25,7 @@ struct ChunkyButton: View {
 }
 
 struct TogglePill: View {
-    var on: Bool
+    @Binding var on: Bool
     var body: some View {
         ZStack(alignment: on ? .trailing : .leading) {
             Capsule().fill(on ? JColor.green : JColor.card2)
@@ -35,6 +35,7 @@ struct TogglePill: View {
                 .padding(3)
         }
         .frame(width: 46, height: 27)
+        .onTapGesture { on.toggle() }
     }
 }
 

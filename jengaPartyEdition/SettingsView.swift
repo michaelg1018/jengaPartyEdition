@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject var settings: PartySettings
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -14,9 +16,9 @@ struct SettingsView: View {
                 SectionLabel(text: "AUDIO").padding(.top, 20).padding(.bottom, 9)
 
                 VStack(spacing: 0) {
-                    toggleRow("Music", on: true)
+                    toggleRow("Music", $settings.musicOn)
                     divider
-                    toggleRow("Sound effects", on: true)
+                    toggleRow("Sound effects", $settings.soundOn)
                     divider
                     VStack(spacing: 9) {
                         HStack {
@@ -33,7 +35,7 @@ struct SettingsView: View {
                 SectionLabel(text: "GAMEPLAY").padding(.top, 20).padding(.bottom, 9)
 
                 VStack(spacing: 0) {
-                    toggleRow("Haptics", on: true)
+                    toggleRow("Haptics", $settings.hapticsOn)
                     divider
                     VStack(spacing: 9) {
                         HStack {
@@ -72,11 +74,11 @@ struct SettingsView: View {
         Rectangle().fill(Color(hex: "26263a")).frame(height: 1).padding(.horizontal, 16)
     }
 
-    private func toggleRow(_ title: String, on: Bool) -> some View {
+    private func toggleRow(_ title: String, _ isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title).font(jFont(15)).foregroundColor(Color(hex: "eeeeee"))
             Spacer()
-            TogglePill(on: on)
+            TogglePill(on: isOn)
         }
         .padding(.horizontal, 16).padding(.vertical, 14)
     }
@@ -85,4 +87,5 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
         .environmentObject(PartyFlow())
+        .environmentObject(PartySettings())
 }
