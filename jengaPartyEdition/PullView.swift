@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PullView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var settings: PartySettings
     @StateObject private var sensor = PullSensor()
 
     private var bubbleShift: Double {
@@ -64,14 +65,23 @@ struct PullView: View {
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 22)
         }
-        .contentShape(Rectangle())
-        .onTapGesture { flow.show(.darePopup) }
-        .onAppear { sensor.start() }
+        .onAppear {
+            sensor.levelThreshold = 15 - settings.sensitivity * 10
+            sensor.start()
+        }
         .onDisappear { sensor.stop() }
+        .onChange(of: sensor.result) { _, newValue in
+            if newValue == .success {
+                flow.show(.darePopup)
+            } else if newValue == .knockedOver {
+                flow.show(.roundOver)
+            }
+        }
     }
 }
 
 #Preview {
     PullView()
         .environmentObject(PartyFlow())
+        .environmentObject(PartySettings())
 }
