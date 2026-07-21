@@ -44,16 +44,19 @@ struct PullView: View {
                     HStack {
                         Text("Move your whole phone right").font(jFont(12)).foregroundColor(JColor.textSecondary)
                         Spacer()
-                        Text("62% out").font(jFont(12)).foregroundColor(JColor.cyan)
+                        Text("\(Int(sensor.slideProgress * 100))% out").font(jFont(12)).foregroundColor(JColor.cyan)
                     }
-                    ZStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 14).fill(Color(hex: "0e1019"))
-                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2e3a5a"), lineWidth: 1))
-                        HStack {
-                            Spacer()
-                            Text("›››").font(jFont(19, .bold)).foregroundColor(JColor.cyan).padding(.trailing, 12)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 14).fill(Color(hex: "0e1019"))
+                                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2e3a5a"), lineWidth: 1))
+                            HStack {
+                                Spacer()
+                                Text("›››").font(jFont(19, .bold)).foregroundColor(JColor.cyan).padding(.trailing, 12)
+                            }
+                            RoundedRectangle(cornerRadius: 9).fill(Color(hex: "eef6ff")).frame(width: 34, height: 50)
+                                .offset(x: sensor.slideProgress * (geo.size.width - 34))
                         }
-                        RoundedRectangle(cornerRadius: 9).fill(Color(hex: "eef6ff")).frame(width: 34, height: 50).offset(x: 120)
                     }
                     .frame(height: 62)
                     Text("Don't touch the screen — glide the device itself").font(jFont(11.5)).foregroundColor(JColor.textMuted)
