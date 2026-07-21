@@ -24,9 +24,9 @@ struct SettingsView: View {
                         HStack {
                             Text("Volume").font(jFont(13)).foregroundColor(Color(hex: "aaaaaa"))
                             Spacer()
-                            Text("70%").font(jFont(13)).foregroundColor(Color(hex: "aaaaaa"))
+                            Text("\(Int(settings.volume * 100))%").font(jFont(13)).foregroundColor(Color(hex: "aaaaaa"))
                         }
-                        SliderTrack(fraction: 0.70, color: JColor.yellow)
+                        SliderTrack(fraction: $settings.volume, color: JColor.yellow)
                     }
                     .padding(14)
                 }
@@ -41,9 +41,9 @@ struct SettingsView: View {
                         HStack {
                             Text("Level sensitivity").font(jFont(13)).foregroundColor(Color(hex: "aaaaaa"))
                             Spacer()
-                            Text("Strict").font(jFont(13)).foregroundColor(JColor.cyan)
+                            Text(sensitivityLabel).font(jFont(13)).foregroundColor(JColor.cyan)
                         }
-                        SliderTrack(fraction: 0.80, color: JColor.cyan)
+                        SliderTrack(fraction: $settings.sensitivity, color: JColor.cyan)
                         HStack {
                             Text("Easy").font(jFont(10.5, .medium)).foregroundColor(JColor.textMuted)
                             Spacer()
@@ -68,6 +68,12 @@ struct SettingsView: View {
             .padding(.top, 16)
             .padding(.bottom, 22)
         }
+    }
+
+    private var sensitivityLabel: String {
+        if settings.sensitivity > 0.66 { return "Strict" }
+        if settings.sensitivity > 0.33 { return "Normal" }
+        return "Easy"
     }
 
     private var divider: some View {

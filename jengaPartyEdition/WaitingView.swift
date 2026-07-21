@@ -32,7 +32,7 @@ struct WaitingView: View {
 
                 HStack(spacing: 10) {
                     Text("Tower").font(jFont(13)).foregroundColor(JColor.textSecondary)
-                    SliderTrack(fraction: 0.58, color: JColor.yellow)
+                    SliderTrack(fraction: .constant(0.58), color: JColor.yellow)
                     Text("Wobbly").font(jFont(12, .bold)).foregroundColor(JColor.yellow)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 10)

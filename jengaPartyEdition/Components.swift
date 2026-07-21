@@ -40,7 +40,7 @@ struct TogglePill: View {
 }
 
 struct SliderTrack: View {
-    var fraction: Double
+    @Binding var fraction: Double
     var color: Color = JColor.yellow
     var body: some View {
         GeometryReader { geo in
@@ -50,6 +50,14 @@ struct SliderTrack: View {
                 Circle().fill(Color.white).frame(width: 18, height: 18)
                     .offset(x: geo.size.width * fraction - 9)
             }
+            .frame(maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        fraction = min(max(0, value.location.x / geo.size.width), 1)
+                    }
+            )
         }
         .frame(height: 18)
     }
