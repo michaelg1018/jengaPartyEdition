@@ -1,0 +1,31 @@
+//
+//  GameModels.swift
+//  jengaPartyEdition
+//
+//  Created by Mosley, Jaylen A on 7/23/26.
+//
+
+import Foundation
+
+// Player Model
+struct Player: Identifiable {
+    var id: String      // Unique ID (UUID string) to identify the player
+    var name: String    // Display name
+    var isHost: Bool    // Set to true if this player created the room
+    
+    // Convert this struct into a simple Firebase-friendly dictionary format
+    var toDictionary: [String: Any] {
+        return [
+            "id": id,
+            "name": name,
+            "isHost": isHost
+        ]
+    }
+}
+
+// Game Room Model
+struct GameRoom {
+    var hostId: String             // The ID of the player who holds host privileges
+    var gameState: String          // Controls screen flow (e.g., "lobby", "playing", "ended")
+    var players: [String: Player]  // Dictionary tracking all players in the room keyed by their ID
+}

@@ -17,6 +17,12 @@
 		352CED491D8A6A60E1C46ECF /* LobbyHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */; };
 		3B8D4A82366DD7902B3CA61F /* DareCustomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CE51D200D921F99CA76D27 /* DareCustomView.swift */; };
 		3CE046AE99BEDD60F8B20B72 /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654FA2359E4B4C0A6EE6767A /* LeaderboardView.swift */; };
+		3DA3167330128CCC008610F1 /* GameManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167230128CC6008610F1 /* GameManager.swift */; };
+		3DA3167830128FDF008610F1 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167730128FDF008610F1 /* FirebaseAuth */; };
+		3DA3167A30128FDF008610F1 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167930128FDF008610F1 /* FirebaseCore */; };
+		3DA3167C30128FDF008610F1 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167B30128FDF008610F1 /* FirebaseDatabase */; };
+		3DA3167E30128FDF008610F1 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167D30128FDF008610F1 /* FirebaseFirestore */; };
+		3DA3168030129038008610F1 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167F30129031008610F1 /* GameModels.swift */; };
 		452E2B078C55ED6DE84AA96C /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EBE21D90670E3D6B1D385FE /* LoginView.swift */; };
 		51C211C5ED6754DF4C784125 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D0755EB5325273AF3A9F31 /* Components.swift */; };
 		57FDD60AB99D7CC05773A206 /* DarePopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C361290E1D1185418C0D72 /* DarePopupView.swift */; };
@@ -43,6 +49,8 @@
 		2533962EC17DF8B60CC0874E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2AC5FADFD3F97461712BDA83 /* PartySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySettings.swift; sourceTree = "<group>"; };
 		3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jengaPartyEditionApp.swift; sourceTree = "<group>"; };
+		3DA3167230128CC6008610F1 /* GameManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameManager.swift; sourceTree = "<group>"; };
+		3DA3167F30129031008610F1 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
 		44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyHostView.swift; sourceTree = "<group>"; };
 		463481ECDBD4B10B9E1478A5 /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
 		529B38714E7E9D85BACDF0CB /* GameSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSetupView.swift; sourceTree = "<group>"; };
@@ -66,17 +74,39 @@
 		BDF62806D24BB995240971B2 /* PullView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullView.swift; sourceTree = "<group>"; };
 		DDE179DE3B09A11DBF61E177 /* PartyFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyFlow.swift; sourceTree = "<group>"; };
 		E588064662564A0B1219BD58 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
-		E90E3966A67B805880FA2955 /* jengaPartyEdition.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = jengaPartyEdition.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E90E3966A67B805880FA2955 /* jengaPartyEdition.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = jengaPartyEdition.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinCodeView.swift; sourceTree = "<group>"; };
 		F1D0755EB5325273AF3A9F31 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
-		FF84839FC5F226DBDFCC77FF /* .gitignore */ = {isa = PBXFileReference; path = .gitignore; sourceTree = "<group>"; };
+		FF84839FC5F226DBDFCC77FF /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		3DA3167430128D95008610F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DA3167C30128FDF008610F1 /* FirebaseDatabase in Frameworks */,
+				3DA3167E30128FDF008610F1 /* FirebaseFirestore in Frameworks */,
+				3DA3167A30128FDF008610F1 /* FirebaseCore in Frameworks */,
+				3DA3167830128FDF008610F1 /* FirebaseAuth in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		3DA3167530128D9F008610F1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		5A02A9C49CCE1A34AA516361 = {
 			isa = PBXGroup;
 			children = (
 				A365CA1D80F91EA775B968DF /* jengaPartyEdition */,
+				3DA3167530128D9F008610F1 /* Frameworks */,
 				5E6319CF5DEA63FFD4FF99A5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -97,6 +127,8 @@
 				F1D0755EB5325273AF3A9F31 /* Components.swift */,
 				B4CE51D200D921F99CA76D27 /* DareCustomView.swift */,
 				95C361290E1D1185418C0D72 /* DarePopupView.swift */,
+				3DA3167230128CC6008610F1 /* GameManager.swift */,
+				3DA3167F30129031008610F1 /* GameModels.swift */,
 				529B38714E7E9D85BACDF0CB /* GameSetupView.swift */,
 				E588064662564A0B1219BD58 /* GameView.swift */,
 				82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */,
@@ -135,6 +167,7 @@
 			buildPhases = (
 				2BAF629F9552C06BCE1FB540 /* Sources */,
 				AC126F6195101C7863CE44A4 /* Resources */,
+				3DA3167430128D95008610F1 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -142,6 +175,10 @@
 			);
 			name = jengaPartyEdition;
 			packageProductDependencies = (
+				3DA3167730128FDF008610F1 /* FirebaseAuth */,
+				3DA3167930128FDF008610F1 /* FirebaseCore */,
+				3DA3167B30128FDF008610F1 /* FirebaseDatabase */,
+				3DA3167D30128FDF008610F1 /* FirebaseFirestore */,
 			);
 			productName = jengaPartyEdition;
 			productReference = E90E3966A67B805880FA2955 /* jengaPartyEdition.app */;
@@ -154,9 +191,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
+				LastUpgradeCheck = 2630;
 			};
 			buildConfigurationList = 61FCDE5271FFD5C965E08790 /* Build configuration list for PBXProject "jengaPartyEdition" */;
 			developmentRegion = en;
@@ -167,6 +202,9 @@
 			);
 			mainGroup = 5A02A9C49CCE1A34AA516361;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5E6319CF5DEA63FFD4FF99A5 /* Products */;
 			projectDirPath = "";
@@ -211,6 +249,7 @@
 				0002E4A01F5FEC738CFFE32E /* PartyRootView.swift in Sources */,
 				1084898A968C2AB003F986C5 /* PartySettings.swift in Sources */,
 				5C3343C78062219CE983B24F /* ProfileView.swift in Sources */,
+				3DA3167330128CCC008610F1 /* GameManager.swift in Sources */,
 				8FEE5F344C1D42E761478E50 /* PullSensor.swift in Sources */,
 				FF477D67890F80B88D3F34AA /* PullView.swift in Sources */,
 				850F72F3FE841BE39C2D4218 /* ResultsView.swift in Sources */,
@@ -220,6 +259,7 @@
 				5CAF4831D87457350936D6D4 /* Theme.swift in Sources */,
 				03F3064F0E204E014596E2AC /* TitleView.swift in Sources */,
 				E15BC5A0CDBF0E3A5CB9E85F /* WaitingView.swift in Sources */,
+				3DA3168030129038008610F1 /* GameModels.swift in Sources */,
 				33637D9D1E51BC33B921E6E4 /* jengaPartyEditionApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -304,6 +344,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -324,6 +365,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -367,6 +409,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -380,6 +423,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -408,6 +452,40 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.16.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3DA3167730128FDF008610F1 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3DA3167930128FDF008610F1 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		3DA3167B30128FDF008610F1 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		3DA3167D30128FDF008610F1 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3DA3167630128FDF008610F1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DE13D88097481AEDF6837E68 /* Project object */;
 }
