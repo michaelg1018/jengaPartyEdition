@@ -88,7 +88,6 @@ struct LobbyHostView: View {
                     ChunkyButton(
                         title: "Set Up Game ›",
                         action: {
-                            manager.startGame()
                             flow.show(.gameSetup)
                         }
                     )

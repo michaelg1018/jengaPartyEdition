@@ -12,11 +12,11 @@
 		03F3064F0E204E014596E2AC /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463481ECDBD4B10B9E1478A5 /* TitleView.swift */; };
 		0F657439394B748E06D9D83F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2533962EC17DF8B60CC0874E /* Assets.xcassets */; };
 		1084898A968C2AB003F986C5 /* PartySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC5FADFD3F97461712BDA83 /* PartySettings.swift */; };
-		14C0084BDA34F5345FE13459 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */; };
 		33637D9D1E51BC33B921E6E4 /* jengaPartyEditionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */; };
 		352CED491D8A6A60E1C46ECF /* LobbyHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */; };
 		3B8D4A82366DD7902B3CA61F /* DareCustomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CE51D200D921F99CA76D27 /* DareCustomView.swift */; };
 		3CE046AE99BEDD60F8B20B72 /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654FA2359E4B4C0A6EE6767A /* LeaderboardView.swift */; };
+		3D5530FE301472CA00CDF373 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3D5530FD301472CA00CDF373 /* GoogleService-Info.plist */; };
 		3DA3167330128CCC008610F1 /* GameManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167230128CC6008610F1 /* GameManager.swift */; };
 		3DA3167830128FDF008610F1 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167730128FDF008610F1 /* FirebaseAuth */; };
 		3DA3167A30128FDF008610F1 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167930128FDF008610F1 /* FirebaseCore */; };
@@ -52,6 +52,7 @@
 		2533962EC17DF8B60CC0874E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2AC5FADFD3F97461712BDA83 /* PartySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySettings.swift; sourceTree = "<group>"; };
 		3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jengaPartyEditionApp.swift; sourceTree = "<group>"; };
+		3D5530FD301472CA00CDF373 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		3DA3167230128CC6008610F1 /* GameManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameManager.swift; sourceTree = "<group>"; };
 		3DA3167F30129031008610F1 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
 		44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyHostView.swift; sourceTree = "<group>"; };
@@ -67,7 +68,6 @@
 		785186DE7BE1DD8F0610F387 /* NextRoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextRoundView.swift; sourceTree = "<group>"; };
 		7EBE21D90670E3D6B1D385FE /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		7F350F499E980C28509F6C25 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		89D7E2EE93F4AC487D6B349F /* WaitingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingView.swift; sourceTree = "<group>"; };
 		9296E8DA7F8468CEBCC2BFE3 /* LobbyGuestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyGuestView.swift; sourceTree = "<group>"; };
 		95C361290E1D1185418C0D72 /* DarePopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DarePopupView.swift; sourceTree = "<group>"; };
@@ -138,7 +138,7 @@
 				3DA3167F30129031008610F1 /* GameModels.swift */,
 				529B38714E7E9D85BACDF0CB /* GameSetupView.swift */,
 				E588064662564A0B1219BD58 /* GameView.swift */,
-				82047BF31BE5F174B9800B86 /* GoogleService-Info.plist */,
+				3D5530FD301472CA00CDF373 /* GoogleService-Info.plist */,
 				B015F41518287E7CF85B0D11 /* Haptics.swift */,
 				7F350F499E980C28509F6C25 /* HomeView.swift */,
 				3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */,
@@ -229,7 +229,7 @@
 			files = (
 				0F657439394B748E06D9D83F /* Assets.xcassets in Resources */,
 				4C3C54093014633600619134 /* .gitignore in Resources */,
-				14C0084BDA34F5345FE13459 /* GoogleService-Info.plist in Resources */,
+				3D5530FE301472CA00CDF373 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -2,7 +2,13 @@ import SwiftUI
 
 struct GameSetupView: View {
     @EnvironmentObject var flow: PartyFlow
-
+    @EnvironmentObject var manager: GameManager
+    
+    // variable for game settings
+    @State private var winConditionIndex: Int = 0
+    @State private var pointsIndex: Int = 1
+    @State private var timerIndex: Int = 1
+    
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -11,11 +17,15 @@ struct GameSetupView: View {
                 BackHeader(title: "Game Setup")
 
                 setupBlock("Win condition",
-                           SegBar(options: ["Survivor · to 5", "Elimination"], activeIndex: 0))
+                           SegBar(
+                                options: ["Survivor · to 5", "Elimination"],
+                                activeIndex: winConditionIndex,
+                                onSelect: { winConditionIndex = $0})
+                )
                 setupBlock("Points to win",
-                           SegBar(options: ["3", "5", "7"], activeIndex: 1, activeColor: JColor.cyan, activeText: JColor.cyanDark))
+                           SegBar(options: ["3", "5", "7"], activeIndex: pointsIndex, activeColor: JColor.cyan, activeText: JColor.cyanDark, onSelect: {pointsIndex = $0}))
                 setupBlock("Turn timer",
-                           SegBar(options: ["Off", "30s", "60s"], activeIndex: 1, activeColor: JColor.cyan, activeText: JColor.cyanDark))
+                           SegBar(options: ["Off", "30s", "60s"], activeIndex:timerIndex, activeColor: JColor.cyan, activeText: JColor.cyanDark, onSelect: {timerIndex = $0 }))
 
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
@@ -34,7 +44,24 @@ struct GameSetupView: View {
 
                 Spacer()
 
-                ChunkyButton(title: "Start Game ›", action: { flow.show(.game) })
+                ChunkyButton(
+                    title: "Start Game ›",
+                    action: {
+                        // Map index choices to concrete setting values
+                        let selectedWinCondition = winConditionIndex == 0 ? "Survivor" : "Elimination"
+                        let selectedPoints = [3, 5, 7][pointsIndex]
+                        let selectedTimer = [0, 30, 60][timerIndex]
+
+                        let settings = GameSettings(
+                            winCondition: selectedWinCondition,
+                            pointsToWin: selectedPoints,
+                            turnTimerSeconds: selectedTimer
+                        )
+                        
+                        manager.startGame(settings:settings)
+                        flow.show(.game)
+                    }
+                )
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 18)
         }
@@ -52,4 +79,5 @@ struct GameSetupView: View {
 #Preview {
     GameSetupView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameManager())
 }

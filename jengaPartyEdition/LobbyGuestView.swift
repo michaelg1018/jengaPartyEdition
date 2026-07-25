@@ -66,6 +66,12 @@ struct LobbyGuestView: View {
             .padding(.bottom, 20)
         }
         
+        // Listen for host starting the game
+        .onChange(of: manager.currentRoom?.gameState) { _, newState in
+            if newState == "playing" {
+                flow.show(.game)
+            }
+        }
     }
 }
 

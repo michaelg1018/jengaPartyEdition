@@ -146,9 +146,14 @@ class GameManager: ObservableObject {
     }
     
     // Transition Game State
-    func startGame() {
+    func startGame(settings:GameSettings) {
         guard let code = currentRoomCode, localPlayer?.isHost == true else { return }
+        ref.child("rooms").child(code).updateChildValues([
+                "gameState": "playing",
+                "settings": settings.toDictionary
+            ])
         ref.child("rooms").child(code).child("gameState").setValue("playing")
+        
     }
     
     // Leave & Cleanup Logic

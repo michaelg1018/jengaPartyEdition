@@ -33,7 +33,8 @@ struct PartyRootView: View {
         case .game: GameView()
         case .waiting: WaitingView()
         case .pull: PullView()
-        case .darePopup: DarePopupView()
+            //CHANGE THIS TO CORRECT SCREEN 
+        case .darePopup: PullView()
         case .roundOver: RoundOverView()
         case .nextRound: NextRoundView()
         case .spectator: SpectatorView()

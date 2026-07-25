@@ -7,6 +7,22 @@
 
 import Foundation
 
+// Game Settings chosen by the host
+struct GameSettings {
+    // pre chosen options 
+    var winCondition: String = "Survivor"
+    var pointsToWin: Int = 5
+    var turnTimerSeconds: Int = 30
+    
+    var toDictionary: [String: Any] {
+        [
+            "winCondition": winCondition,
+            "pointsToWin": pointsToWin,
+            "turnTimerSeconds": turnTimerSeconds
+        ]
+    }
+}
+
 // Player Model
 struct Player: Identifiable {
     var id: String      // Unique ID (UUID string) to identify the player
