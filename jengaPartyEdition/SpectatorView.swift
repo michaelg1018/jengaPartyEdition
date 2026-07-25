@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SpectatorView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var gameState: GameState
 
     var body: some View {
         ZStack {
@@ -17,7 +18,7 @@ struct SpectatorView: View {
                 VStack(spacing: 0) {
                     Text("● SPECTATING").font(jFont(11.5)).foregroundColor(JColor.cyan)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("Maya's turn · 2 players left").font(jFont(13.5)).foregroundColor(Color(hex: "eeeeee"))
+                    Text("\(gameState.currentPlayer)'s turn · \(gameState.players.count - gameState.outPlayers.count) players left").font(jFont(13.5)).foregroundColor(Color(hex: "eeeeee"))
                         .padding(.top, 40)
                 }
                 .padding(13)
@@ -52,4 +53,5 @@ struct SpectatorView: View {
 #Preview {
     SpectatorView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameState())
 }
