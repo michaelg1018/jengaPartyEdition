@@ -3,7 +3,8 @@ import SwiftUI
 struct GameSetupView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var manager: GameManager
-    
+    @EnvironmentObject var gameState: GameState
+
     // variable for game settings
     @State private var winConditionIndex: Int = 0
     @State private var pointsIndex: Int = 1
@@ -59,6 +60,14 @@ struct GameSetupView: View {
                         )
                         
                         manager.startGame(settings:settings)
+
+                        // grab the players from the lobby, or use some defaults if empty
+                        var names = manager.currentRoom?.players.values.map { $0.name } ?? []
+                        if names.isEmpty {
+                            names = ["You", "Maya", "Leo", "Priya"]
+                        }
+                        gameState.startGame(players: names, pointsToWin: selectedPoints)
+
                         flow.show(.game)
                     }
                 )
@@ -80,4 +89,5 @@ struct GameSetupView: View {
     GameSetupView()
         .environmentObject(PartyFlow())
         .environmentObject(GameManager())
+        .environmentObject(GameState())
 }
