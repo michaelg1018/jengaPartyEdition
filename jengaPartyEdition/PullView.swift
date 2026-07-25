@@ -2,6 +2,12 @@ import SwiftUI
 
 struct PullView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var settings: PartySettings
+    @StateObject private var sensor = PullSensor()
+
+    private var bubbleShift: Double {
+        min(sensor.tiltDegrees * 2.5, 55)
+    }
 
     var body: some View {
         ZStack {
@@ -19,13 +25,19 @@ struct PullView: View {
                     Rectangle().fill(Color.white.opacity(0.14)).frame(width: 1.5)
                     Rectangle().fill(Color.white.opacity(0.14)).frame(height: 1.5)
                     Circle().stroke(JColor.cyan, style: StrokeStyle(lineWidth: 2, dash: [4])).frame(width: 62, height: 62)
-                    Circle().fill(JColor.green).frame(width: 50, height: 50).offset(x: 9, y: 6)
-                        .shadow(color: JColor.green.opacity(0.55), radius: 8)
+                    Circle().fill(sensor.isLevel ? JColor.green : JColor.pinkLight).frame(width: 50, height: 50)
+                        .offset(x: bubbleShift, y: bubbleShift * 0.6)
+                        .shadow(color: (sensor.isLevel ? JColor.green : JColor.pinkLight).opacity(0.55), radius: 8)
                 }
                 .frame(width: 200, height: 200)
                 .padding(.top, 18)
 
-                Text("Steady ✓ · tilt 1.2°").font(jFont(16, .bold)).foregroundColor(JColor.green).padding(.top, 14)
+                Text(sensor.isLevel
+                     ? "Steady ✓ · tilt \(String(format: "%.1f", sensor.tiltDegrees))°"
+                     : "Too tilted · \(String(format: "%.1f", sensor.tiltDegrees))°")
+                    .font(jFont(16, .bold))
+                    .foregroundColor(sensor.isLevel ? JColor.green : JColor.pinkLight)
+                    .padding(.top, 14)
 
                 Spacer()
 
@@ -33,16 +45,19 @@ struct PullView: View {
                     HStack {
                         Text("Move your whole phone right").font(jFont(12)).foregroundColor(JColor.textSecondary)
                         Spacer()
-                        Text("62% out").font(jFont(12)).foregroundColor(JColor.cyan)
+                        Text("\(Int(sensor.slideProgress * 100))% out").font(jFont(12)).foregroundColor(JColor.cyan)
                     }
-                    ZStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 14).fill(Color(hex: "0e1019"))
-                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2e3a5a"), lineWidth: 1))
-                        HStack {
-                            Spacer()
-                            Text("›››").font(jFont(19, .bold)).foregroundColor(JColor.cyan).padding(.trailing, 12)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 14).fill(Color(hex: "0e1019"))
+                                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color(hex: "2e3a5a"), lineWidth: 1))
+                            HStack {
+                                Spacer()
+                                Text("›››").font(jFont(19, .bold)).foregroundColor(JColor.cyan).padding(.trailing, 12)
+                            }
+                            RoundedRectangle(cornerRadius: 9).fill(Color(hex: "eef6ff")).frame(width: 34, height: 50)
+                                .offset(x: sensor.slideProgress * (geo.size.width - 34))
                         }
-                        RoundedRectangle(cornerRadius: 9).fill(Color(hex: "eef6ff")).frame(width: 34, height: 50).offset(x: 120)
                     }
                     .frame(height: 62)
                     Text("Don't touch the screen — glide the device itself").font(jFont(11.5)).foregroundColor(JColor.textMuted)
@@ -50,12 +65,23 @@ struct PullView: View {
             }
             .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 22)
         }
-        .contentShape(Rectangle())
-        .onTapGesture { flow.show(.darePopup) }
+        .onAppear {
+            sensor.levelThreshold = 15 - settings.sensitivity * 10
+            sensor.start()
+        }
+        .onDisappear { sensor.stop() }
+        .onChange(of: sensor.result) { _, newValue in
+            if newValue == .success {
+                flow.show(.darePopup)
+            } else if newValue == .knockedOver {
+                flow.show(.roundOver)
+            }
+        }
     }
 }
 
 #Preview {
     PullView()
         .environmentObject(PartyFlow())
+        .environmentObject(PartySettings())
 }

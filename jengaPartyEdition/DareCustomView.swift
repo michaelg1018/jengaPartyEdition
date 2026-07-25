@@ -27,7 +27,7 @@ struct DareCustomView: View {
                                 Text(d.2).font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
                             }
                             Spacer()
-                            TogglePill(on: d.3)
+                            TogglePill(on: .constant(d.3))
                         }
                         .padding(.horizontal, 13).padding(.vertical, 12)
                         .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card))

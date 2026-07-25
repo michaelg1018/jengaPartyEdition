@@ -8,7 +8,7 @@ struct ChunkyButton: View {
     var action: () -> Void = {}
 
     var body: some View {
-        Button(action: action) {
+        Button(action: { Haptics.tap(); action() }) {
             Text(title)
                 .font(jFont(19, .bold))
                 .foregroundColor(textColor)
@@ -25,7 +25,7 @@ struct ChunkyButton: View {
 }
 
 struct TogglePill: View {
-    var on: Bool
+    @Binding var on: Bool
     var body: some View {
         ZStack(alignment: on ? .trailing : .leading) {
             Capsule().fill(on ? JColor.green : JColor.card2)
@@ -35,11 +35,12 @@ struct TogglePill: View {
                 .padding(3)
         }
         .frame(width: 46, height: 27)
+        .onTapGesture { on.toggle() }
     }
 }
 
 struct SliderTrack: View {
-    var fraction: Double
+    @Binding var fraction: Double
     var color: Color = JColor.yellow
     var body: some View {
         GeometryReader { geo in
@@ -49,6 +50,14 @@ struct SliderTrack: View {
                 Circle().fill(Color.white).frame(width: 18, height: 18)
                     .offset(x: geo.size.width * fraction - 9)
             }
+            .frame(maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        fraction = min(max(0, value.location.x / geo.size.width), 1)
+                    }
+            )
         }
         .frame(height: 18)
     }
