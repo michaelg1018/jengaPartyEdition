@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct LeaderboardView: View {
+    @EnvironmentObject var gameState: GameState
+
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -13,10 +15,17 @@ struct LeaderboardView: View {
                     .padding(.top, 14)
 
                 VStack(spacing: 8) {
-                    rankRow("1", "🎩", "Maya", "18", JColor.yellow, you: false)
-                    rankRow("2", "🐱", "Priya", "15", Color(hex: "c7c7d2"), you: false)
-                    rankRow("3", "🚀", "Leo", "11", Color(hex: "d59b6a"), you: false)
-                    rankRow("4", "🌮", "Sam", "12", Color(hex: "7a7a88"), you: true)
+                    if gameState.players.isEmpty {
+                        rankRow("1", "🎩", "Maya", "18", JColor.yellow, you: false)
+                        rankRow("2", "🐱", "Priya", "15", Color(hex: "c7c7d2"), you: false)
+                        rankRow("3", "🚀", "Leo", "11", Color(hex: "d59b6a"), you: false)
+                        rankRow("4", "🌮", "Sam", "12", Color(hex: "7a7a88"), you: true)
+                    } else {
+                        // show the players from the game we're in, ranked by score
+                        ForEach(Array(gameState.standings.enumerated()), id: \.element) { index, name in
+                            rankRow("\(index + 1)", String(name.prefix(1)), name, "\(gameState.scores[name] ?? 0)", index == 0 ? JColor.yellow : JColor.textSecondary, you: name == gameState.players.first)
+                        }
+                    }
                 }
                 .padding(.top, 13)
 
@@ -76,4 +85,5 @@ struct LeaderboardView: View {
 #Preview {
     LeaderboardView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameState())
 }

@@ -3,6 +3,7 @@ import SwiftUI
 struct PullView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var settings: PartySettings
+    @EnvironmentObject var gameState: GameState
     @StateObject private var sensor = PullSensor()
 
     private var bubbleShift: Double {
@@ -72,8 +73,12 @@ struct PullView: View {
         .onDisappear { sensor.stop() }
         .onChange(of: sensor.result) { _, newValue in
             if newValue == .success {
+                // pulled the block ok, now they have to do a dare
+                gameState.pulledBlock()
                 flow.show(.darePopup)
             } else if newValue == .knockedOver {
+                // they knocked the tower so the round is over
+                gameState.knockedTower()
                 flow.show(.roundOver)
             }
         }
@@ -84,4 +89,5 @@ struct PullView: View {
     PullView()
         .environmentObject(PartyFlow())
         .environmentObject(PartySettings())
+        .environmentObject(GameState())
 }

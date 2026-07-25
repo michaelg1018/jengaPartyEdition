@@ -2,6 +2,7 @@ import SwiftUI
 
 struct GameView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var gameState: GameState
 
     var body: some View {
         ZStack {
@@ -9,19 +10,23 @@ struct GameView: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    Text("Round 3").font(jFont(13)).foregroundColor(JColor.textSecondary)
+                    Text("Round \(gameState.round)").font(jFont(13)).foregroundColor(JColor.textSecondary)
                     Spacer()
                     HStack(spacing: 6) {
-                        playerChip("M", JColor.pink, .white, active: false)
-                        playerChip("L", JColor.cyan, JColor.cyanDark, active: false)
-                        playerChip("S", JColor.purple, .white, active: true)
+                        ForEach(gameState.players.prefix(4), id: \.self) { name in
+                            playerChip(String(name.prefix(1)), JColor.purple, .white, active: name == gameState.currentPlayer)
+                        }
                     }
                 }
 
                 Spacer()
 
+                TowerView2D(pulled: gameState.blocksPulled)
+
+                Spacer()
+
                 VStack(spacing: 2) {
-                    Text("Your turn, Sam!").font(jFont(22, .bold)).foregroundColor(.white)
+                    Text("Your turn, \(gameState.currentPlayer)!").font(jFont(22, .bold)).foregroundColor(.white)
                     Text("Pick a block, then place your phone")
                         .font(jFont(13)).foregroundColor(JColor.textSecondary)
                 }
@@ -61,4 +66,5 @@ struct GameView: View {
 #Preview {
     GameView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameState())
 }

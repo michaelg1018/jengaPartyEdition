@@ -9,6 +9,7 @@ struct ProfileView: View {
     ]
 
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var manager: GameManager
 
     var body: some View {
         ZStack {
@@ -21,11 +22,11 @@ struct ProfileView: View {
                 }
 
                 HStack(spacing: 14) {
-                    Text("S").font(jFont(26, .bold)).foregroundColor(.white)
+                    Text(String((manager.localPlayer?.name ?? "P").prefix(1))).font(jFont(26, .bold)).foregroundColor(.white)
                         .frame(width: 60, height: 60)
                         .background(RoundedRectangle(cornerRadius: 18).fill(JColor.purple))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Sam").font(jFont(20, .bold)).foregroundColor(.white)
+                        Text(manager.localPlayer?.name ?? "Player").font(jFont(20, .bold)).foregroundColor(.white)
                         Text("@sam · joined Apr 2026").font(jFont(12.5)).foregroundColor(JColor.textSecondary)
                     }
                 }
@@ -77,4 +78,5 @@ struct ProfileView: View {
 #Preview {
     ProfileView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameManager())
 }
