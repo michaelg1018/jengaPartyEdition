@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WaitingView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var gameState: GameState
 
     var body: some View {
         ZStack {
@@ -9,12 +10,12 @@ struct WaitingView: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    Text("Round 3").font(jFont(13)).foregroundColor(JColor.textSecondary)
+                    Text("Round \(gameState.round)").font(jFont(13)).foregroundColor(JColor.textSecondary)
                     Spacer()
                     HStack(spacing: 7) {
-                        Text("M").font(jFont(12, .bold)).foregroundColor(.white)
+                        Text(String(gameState.currentPlayer.prefix(1))).font(jFont(12, .bold)).foregroundColor(.white)
                             .frame(width: 24, height: 24).background(RoundedRectangle(cornerRadius: 7).fill(JColor.pink))
-                        Text("Maya's turn").font(jFont(12.5)).foregroundColor(JColor.pinkLight)
+                        Text("\(gameState.currentPlayer)'s turn").font(jFont(12.5)).foregroundColor(JColor.pinkLight)
                         Circle().fill(JColor.green).frame(width: 7, height: 7)
                     }
                     .padding(.leading, 6).padding(.trailing, 11).padding(.vertical, 5)
@@ -24,7 +25,7 @@ struct WaitingView: View {
                 Spacer()
 
                 VStack(spacing: 2) {
-                    Text("Maya is pulling…").font(jFont(20, .bold)).foregroundColor(.white)
+                    Text("\(gameState.currentPlayer) is pulling…").font(jFont(20, .bold)).foregroundColor(.white)
                     Text("You're up next — get ready").font(jFont(13)).foregroundColor(JColor.textSecondary)
                 }
 
@@ -48,4 +49,5 @@ struct WaitingView: View {
 #Preview {
     WaitingView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameState())
 }
