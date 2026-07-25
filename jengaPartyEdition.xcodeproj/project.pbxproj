@@ -37,6 +37,7 @@
 		850F72F3FE841BE39C2D4218 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68386CD5F9180B10DB9872BC /* ResultsView.swift */; };
 		8FEE5F344C1D42E761478E50 /* PullSensor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CD4A8B6EA05314C582E2D9 /* PullSensor.swift */; };
 		9377046EC1174155619F9875 /* NextRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 785186DE7BE1DD8F0610F387 /* NextRoundView.swift */; };
+		94FEFB74956A6EC1E29DA253 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E17D6B65A713AC8A77139222 /* GameState.swift */; };
 		B2481A797C44E580C02467E0 /* SpectatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CBBF131277A9E8C5411A06C /* SpectatorView.swift */; };
 		C97B9F1594251381AF4E184E /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B015F41518287E7CF85B0D11 /* Haptics.swift */; };
 		D779A20CC14612D8770B148A /* JoinCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */; };
@@ -79,6 +80,7 @@
 		BB4FB23D2A72CB43FC4CF739 /* RoundOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundOverView.swift; sourceTree = "<group>"; };
 		BDF62806D24BB995240971B2 /* PullView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullView.swift; sourceTree = "<group>"; };
 		DDE179DE3B09A11DBF61E177 /* PartyFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyFlow.swift; sourceTree = "<group>"; };
+		E17D6B65A713AC8A77139222 /* GameState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		E588064662564A0B1219BD58 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		E90E3966A67B805880FA2955 /* jengaPartyEdition.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = jengaPartyEdition.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinCodeView.swift; sourceTree = "<group>"; };
@@ -161,6 +163,7 @@
 				9AE74E6C5356D0A036C5F1A5 /* Theme.swift */,
 				463481ECDBD4B10B9E1478A5 /* TitleView.swift */,
 				89D7E2EE93F4AC487D6B349F /* WaitingView.swift */,
+				E17D6B65A713AC8A77139222 /* GameState.swift */,
 			);
 			path = jengaPartyEdition;
 			sourceTree = "<group>";
@@ -271,6 +274,7 @@
 				E15BC5A0CDBF0E3A5CB9E85F /* WaitingView.swift in Sources */,
 				3DA3168030129038008610F1 /* GameModels.swift in Sources */,
 				33637D9D1E51BC33B921E6E4 /* jengaPartyEditionApp.swift in Sources */,
+				94FEFB74956A6EC1E29DA253 /* GameState.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

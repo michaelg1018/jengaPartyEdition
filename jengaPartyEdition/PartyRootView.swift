@@ -3,6 +3,7 @@ import SwiftUI
 struct PartyRootView: View {
     @StateObject private var flow = PartyFlow()
     @StateObject private var settings = PartySettings()
+    @StateObject private var gameState = GameState()
 
     var body: some View {
         NavigationStack(path: $flow.path) {
@@ -15,6 +16,7 @@ struct PartyRootView: View {
         }
         .environmentObject(flow)
         .environmentObject(settings)
+        .environmentObject(gameState)
     }
 
     @ViewBuilder
@@ -33,8 +35,7 @@ struct PartyRootView: View {
         case .game: GameView()
         case .waiting: WaitingView()
         case .pull: PullView()
-            //CHANGE THIS TO CORRECT SCREEN 
-        case .darePopup: PullView()
+        case .darePopup: DarePopupView(dare: gameState.currentDare)
         case .roundOver: RoundOverView()
         case .nextRound: NextRoundView()
         case .spectator: SpectatorView()
