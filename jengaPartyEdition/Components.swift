@@ -84,6 +84,7 @@ struct SegBar: View {
     var activeIndex: Int
     var activeColor: Color = JColor.pink
     var activeText: Color = .white
+    var onSelect: ((Int) -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 6) {
@@ -94,6 +95,10 @@ struct SegBar: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 9)
                     .background(RoundedRectangle(cornerRadius: 10).fill(i == activeIndex ? activeColor : Color.clear))
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        onSelect?(i)
+                    }
             }
         }
         .padding(4)

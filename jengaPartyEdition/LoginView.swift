@@ -1,7 +1,15 @@
 import SwiftUI
+import FirebaseAuth
 
 struct LoginView: View {
     @EnvironmentObject var flow: PartyFlow
+    
+    @State private var isRegisterMode = true
+    @State private var displayName = ""
+    @State private var email = ""
+    @State private var password = ""
+    @State private var errorMessage: String?
+    @State private var isLoading = false
 
     var body: some View {
         ZStack {
@@ -17,40 +25,76 @@ struct LoginView: View {
                 }
                 .padding(.top, 4)
 
-                SegBar(options: ["Log in", "Register"], activeIndex: 1).padding(.top, 22)
+                SegBar(
+                    options: ["Log in", "Register"],
+                    activeIndex: isRegisterMode ? 1 : 0,
+                    onSelect: { index in isRegisterMode = (index == 1) }
+                )
+                .padding(.top, 22)
 
-                fieldLabel("DISPLAY NAME")
-                HStack {
-                    (Text("Sam").foregroundColor(.white) + Text("|").foregroundColor(JColor.cyan))
+                if isRegisterMode{
+                    fieldLabel("DISPLAY NAME")
+                    TextField("Sam", text: $displayName)
                         .font(jFont(15))
-                    Spacer()
-                    Text("✓ available").font(jFont(11.5)).foregroundColor(JColor.green)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 14).padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(JColor.cyan, lineWidth: 1.5))
+//                    HStack {
+//                        (Text("Sam").foregroundColor(.white) + Text("|").foregroundColor(JColor.cyan))
+//                            .font(jFont(15))
+//                        Spacer()
+//                        Text("✓ available").font(jFont(11.5)).foregroundColor(JColor.green)
+//                    }
+//                    .padding(.horizontal, 14).padding(.vertical, 12)
+//                    .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+//                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(JColor.cyan, lineWidth: 1.5))
                 }
-                .padding(.horizontal, 14).padding(.vertical, 12)
-                .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(JColor.cyan, lineWidth: 1.5))
-
+                    
                 fieldLabel("EMAIL")
-                textField("sam@email.com")
+                TextField("sam@email.com", text: $email)
+                    .font(jFont(15, .medium))
+                    .foregroundColor(Color(hex: "cfcfd6"))
+                    .textInputAutocapitalization(.never)
+                    .keyboardType(.emailAddress)
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
 
                 fieldLabel("PASSWORD")
-                HStack {
-                    Text("••••••••").font(jFont(15, .medium)).tracking(2).foregroundColor(Color(hex: "cfcfd6"))
-                    Spacer()
-                    Text("👁").font(.system(size: 14)).opacity(0.55)
+                SecureField("••••••••", text: $password)
+                    .font(jFont(15, .medium))
+                    .foregroundColor(Color(hex: "cfcfd6"))
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                    .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+                
+//                HStack {
+//                    Text("••••••••").font(jFont(15, .medium)).tracking(2).foregroundColor(Color(hex: "cfcfd6"))
+//                    Spacer()
+//                    Text("👁").font(.system(size: 14)).opacity(0.55)
+//                }
+//                .padding(.horizontal, 14).padding(.vertical, 12)
+//                .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+                
+                if let errorMessage {
+                    Text(errorMessage)
+                        .font(jFont(12))
+                        .foregroundColor(Color.red)
+                        .padding(.top, 8)
                 }
-                .padding(.horizontal, 14).padding(.vertical, 12)
-                .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
 
-                ChunkyButton(title: "Create Account", action: { flow.show(.home) }).padding(.top, 18)
+                ChunkyButton(
+                    title: isLoading ? "Please wait..." : (isRegisterMode ? "Create Account" : "Log In"),
+                    action: { handleAuth() })
+                .padding(.top, 18)
+                .disabled(isLoading)
 
-                Button(action: { flow.show(.home) }) {
-                    Text(" Sign in with Apple")
-                        .font(jFont(15, .bold)).foregroundColor(.black)
-                        .frame(maxWidth: .infinity).padding(.vertical, 13)
-                        .background(RoundedRectangle(cornerRadius: 15).fill(Color.white))
-                }
-                .padding(.top, 11)
+//                Button(action: { flow.show(.home) }) {
+//                    Text(" Sign in with Apple")
+//                        .font(jFont(15, .bold)).foregroundColor(.black)
+//                        .frame(maxWidth: .infinity).padding(.vertical, 13)
+//                        .background(RoundedRectangle(cornerRadius: 15).fill(Color.white))
+//                }
+//                .padding(.top, 11)
 
                 Spacer()
 
@@ -70,11 +114,40 @@ struct LoginView: View {
             .padding(.top, 14).padding(.bottom, 7)
     }
 
-    private func textField(_ t: String) -> some View {
-        Text(t).font(jFont(15, .medium)).foregroundColor(Color(hex: "cfcfd6"))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14).padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+//    private func textField(_ t: String) -> some View {
+//        Text(t).font(jFont(15, .medium)).foregroundColor(Color(hex: "cfcfd6"))
+//            .frame(maxWidth: .infinity, alignment: .leading)
+//            .padding(.horizontal, 14).padding(.vertical, 12)
+//            .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
+//    }
+    
+    private func handleAuth(){
+        errorMessage = nil
+        isLoading = true
+        
+        if isRegisterMode{
+            Auth.auth().createUser(withEmail: email, password: password) { result, error in
+                isLoading = false
+                if let error {
+                    errorMessage = error.localizedDescription
+                    return
+                }
+                let changeRequest = result?.user.createProfileChangeRequest()
+                changeRequest?.displayName = displayName
+                changeRequest?.commitChanges { _ in
+                    flow.show(.home)
+                }
+            }
+        } else {
+            Auth.auth().signIn(withEmail: email, password: password) { result, error in
+                isLoading = false
+                if let error {
+                    errorMessage = error.localizedDescription
+                    return
+                }
+                flow.show(.home)
+            }
+        }
     }
 }
 

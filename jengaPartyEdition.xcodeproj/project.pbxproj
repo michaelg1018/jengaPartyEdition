@@ -60,17 +60,35 @@
 		BDF62806D24BB995240971B2 /* PullView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullView.swift; sourceTree = "<group>"; };
 		DDE179DE3B09A11DBF61E177 /* PartyFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyFlow.swift; sourceTree = "<group>"; };
 		E588064662564A0B1219BD58 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
-		E90E3966A67B805880FA2955 /* jengaPartyEdition.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = jengaPartyEdition.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E90E3966A67B805880FA2955 /* jengaPartyEdition.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = jengaPartyEdition.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinCodeView.swift; sourceTree = "<group>"; };
 		F1D0755EB5325273AF3A9F31 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
-		FF84839FC5F226DBDFCC77FF /* .gitignore */ = {isa = PBXFileReference; path = .gitignore; sourceTree = "<group>"; };
+		FF84839FC5F226DBDFCC77FF /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		4C48F093300F23EA0040669A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		4C48F094300F23F30040669A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		5A02A9C49CCE1A34AA516361 = {
 			isa = PBXGroup;
 			children = (
 				A365CA1D80F91EA775B968DF /* jengaPartyEdition */,
+				4C48F094300F23F30040669A /* Frameworks */,
 				5E6319CF5DEA63FFD4FF99A5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -126,13 +144,20 @@
 			buildPhases = (
 				2BAF629F9552C06BCE1FB540 /* Sources */,
 				AC126F6195101C7863CE44A4 /* Resources */,
+				4C48F093300F23EA0040669A /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4C28C3D0300F23410067C265 /* PBXTargetDependency */,
+				4C28C3D2300F23410067C265 /* PBXTargetDependency */,
+				4C28C3D4300F23410067C265 /* PBXTargetDependency */,
 			);
 			name = jengaPartyEdition;
 			packageProductDependencies = (
+				4C28C3CC300F21FF0067C265 /* FirebaseAuth */,
+				4C28C3CD300F21FF0067C265 /* FirebaseCore */,
+				4C28C3CE300F21FF0067C265 /* FirebaseFirestore */,
 			);
 			productName = jengaPartyEdition;
 			productReference = E90E3966A67B805880FA2955 /* jengaPartyEdition.app */;
@@ -145,9 +170,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
+				LastUpgradeCheck = 2660;
 			};
 			buildConfigurationList = 61FCDE5271FFD5C965E08790 /* Build configuration list for PBXProject "jengaPartyEdition" */;
 			developmentRegion = en;
@@ -158,6 +181,9 @@
 			);
 			mainGroup = 5A02A9C49CCE1A34AA516361;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5E6319CF5DEA63FFD4FF99A5 /* Products */;
 			projectDirPath = "";
@@ -214,6 +240,21 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		4C28C3D0300F23410067C265 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 4C28C3CF300F23410067C265 /* FirebaseAuth */;
+		};
+		4C28C3D2300F23410067C265 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 4C28C3D1300F23410067C265 /* FirebaseCore */;
+		};
+		4C28C3D4300F23410067C265 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 4C28C3D3300F23410067C265 /* FirebaseFirestore */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		AC79FA5C8D95E2A2941B42E8 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -221,6 +262,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q79232T3YB;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -241,6 +283,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q79232T3YB;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -292,6 +335,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -312,6 +356,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -355,6 +400,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -368,6 +414,7 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -396,6 +443,50 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.16.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4C28C3CC300F21FF0067C265 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		4C28C3CD300F21FF0067C265 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		4C28C3CE300F21FF0067C265 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		4C28C3CF300F23410067C265 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		4C28C3D1300F23410067C265 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		4C28C3D3300F23410067C265 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C28C3CB300F21FF0067C265 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DE13D88097481AEDF6837E68 /* Project object */;
 }
