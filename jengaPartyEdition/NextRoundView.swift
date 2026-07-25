@@ -2,18 +2,19 @@ import SwiftUI
 
 struct NextRoundView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var gameState: GameState
 
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                Text("ROUND 4").font(jFont(13, .bold)).tracking(3).foregroundColor(JColor.cyan)
+                Text("ROUND \(gameState.round + 1)").font(jFont(13, .bold)).tracking(3).foregroundColor(JColor.cyan)
                 Text("Rebuilding…").font(jFont(25, .bold)).foregroundColor(.white).padding(.top, 5)
 
                 Spacer()
 
-                Text("First to 5 wins · Maya leads 3–2").font(jFont(13)).foregroundColor(JColor.textSecondary)
+                Text("First to \(gameState.pointsToWin) wins · \(gameState.standings.first ?? "") is leading").font(jFont(13)).foregroundColor(JColor.textSecondary)
 
                 Spacer()
 
@@ -28,7 +29,11 @@ struct NextRoundView: View {
                     Text("I'm Ready").font(jFont(17, .bold)).foregroundColor(JColor.cyanDark)
                         .frame(maxWidth: .infinity).padding(14)
                         .background(RoundedRectangle(cornerRadius: 16).fill(JColor.cyan))
-                        .onTapGesture { flow.show(.game) }
+                        .onTapGesture {
+                            // reset for the new round then head back to the game
+                            gameState.nextRound()
+                            flow.show(.game)
+                        }
                 }
             }
             .padding(.horizontal, 20).padding(.top, 40).padding(.bottom, 20)
@@ -39,4 +44,5 @@ struct NextRoundView: View {
 #Preview {
     NextRoundView()
         .environmentObject(PartyFlow())
+        .environmentObject(GameState())
 }
