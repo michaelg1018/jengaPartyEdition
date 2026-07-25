@@ -21,6 +21,10 @@ struct GameView: View {
 
                 Spacer()
 
+                TowerView2D(pulled: gameState.blocksPulled)
+
+                Spacer()
+
                 VStack(spacing: 2) {
                     Text("Your turn, \(gameState.currentPlayer)!").font(jFont(22, .bold)).foregroundColor(.white)
                     Text("Pick a block, then place your phone")
