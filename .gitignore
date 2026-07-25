@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Swift PM
+.swiftpm/
+Package.resolved
+
+# Sensitive
+GoogleService-Info.plist
