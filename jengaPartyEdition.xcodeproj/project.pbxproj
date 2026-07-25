@@ -24,6 +24,8 @@
 		3DA3167E30128FDF008610F1 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167D30128FDF008610F1 /* FirebaseFirestore */; };
 		3DA3168030129038008610F1 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167F30129031008610F1 /* GameModels.swift */; };
 		452E2B078C55ED6DE84AA96C /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EBE21D90670E3D6B1D385FE /* LoginView.swift */; };
+		4C5C74E830144FF60002269C /* DareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5C74E730144FF60002269C /* DareService.swift */; };
+		4C5C74EA301451250002269C /* Dare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5C74E9301451250002269C /* Dare.swift */; };
 		51C211C5ED6754DF4C784125 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D0755EB5325273AF3A9F31 /* Components.swift */; };
 		57FDD60AB99D7CC05773A206 /* DarePopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95C361290E1D1185418C0D72 /* DarePopupView.swift */; };
 		5C3343C78062219CE983B24F /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFC1552CFE1254D75BA310F /* ProfileView.swift */; };
@@ -53,6 +55,8 @@
 		3DA3167F30129031008610F1 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
 		44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyHostView.swift; sourceTree = "<group>"; };
 		463481ECDBD4B10B9E1478A5 /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		4C5C74E730144FF60002269C /* DareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DareService.swift; sourceTree = "<group>"; };
+		4C5C74E9301451250002269C /* Dare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dare.swift; sourceTree = "<group>"; };
 		529B38714E7E9D85BACDF0CB /* GameSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSetupView.swift; sourceTree = "<group>"; };
 		654FA2359E4B4C0A6EE6767A /* LeaderboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardView.swift; sourceTree = "<group>"; };
 		68386CD5F9180B10DB9872BC /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
@@ -126,6 +130,8 @@
 				2533962EC17DF8B60CC0874E /* Assets.xcassets */,
 				F1D0755EB5325273AF3A9F31 /* Components.swift */,
 				B4CE51D200D921F99CA76D27 /* DareCustomView.swift */,
+				4C5C74E730144FF60002269C /* DareService.swift */,
+				4C5C74E9301451250002269C /* Dare.swift */,
 				95C361290E1D1185418C0D72 /* DarePopupView.swift */,
 				3DA3167230128CC6008610F1 /* GameManager.swift */,
 				3DA3167F30129031008610F1 /* GameModels.swift */,
@@ -251,12 +257,14 @@
 				5C3343C78062219CE983B24F /* ProfileView.swift in Sources */,
 				3DA3167330128CCC008610F1 /* GameManager.swift in Sources */,
 				8FEE5F344C1D42E761478E50 /* PullSensor.swift in Sources */,
+				4C5C74E830144FF60002269C /* DareService.swift in Sources */,
 				FF477D67890F80B88D3F34AA /* PullView.swift in Sources */,
 				850F72F3FE841BE39C2D4218 /* ResultsView.swift in Sources */,
 				EDA877A51FC973AF94CB6C81 /* RoundOverView.swift in Sources */,
 				DADC0262D1E022BF73D23998 /* SettingsView.swift in Sources */,
 				B2481A797C44E580C02467E0 /* SpectatorView.swift in Sources */,
 				5CAF4831D87457350936D6D4 /* Theme.swift in Sources */,
+				4C5C74EA301451250002269C /* Dare.swift in Sources */,
 				03F3064F0E204E014596E2AC /* TitleView.swift in Sources */,
 				E15BC5A0CDBF0E3A5CB9E85F /* WaitingView.swift in Sources */,
 				3DA3168030129038008610F1 /* GameModels.swift in Sources */,

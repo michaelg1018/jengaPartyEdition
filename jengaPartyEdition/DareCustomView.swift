@@ -1,12 +1,15 @@
 import SwiftUI
 
 struct DareCustomView: View {
-    private let dares: [(String, String, String, Bool)] = [
-        ("🏃", "Do 10 jumping jacks", "Active", true),
-        ("🎤", "Sing the chorus of any song", "Musical", true),
-        ("🎭", "Talk in an accent till your next turn", "Silly", true),
-        ("📸", "Let the group pick your selfie pose", "Social", false)
-    ]
+//    private let dares: [(String, String, String, Bool)] = [
+//        ("🏃", "Do 10 jumping jacks", "Active", true),
+//        ("🎤", "Sing the chorus of any song", "Musical", true),
+//        ("🎭", "Talk in an accent till your next turn", "Silly", true),
+//        ("📸", "Let the group pick your selfie pose", "Social", false)
+//    ]
+    @EnvironmentObject var dareService: DareService
+    @State private var newDareText = ""
+    @State private var newDareHasTimer = true
 
     var body: some View {
         ZStack {
@@ -18,16 +21,20 @@ struct DareCustomView: View {
                 SegBar(options: ["Library", "Added · 3"], activeIndex: 0).padding(.top, 16)
 
                 VStack(spacing: 9) {
-                    ForEach(dares, id: \.1) { d in
+                    ForEach(dareService.dares) { d in
                         HStack(spacing: 11) {
-                            Text(d.0).frame(width: 34, height: 34)
+                            Text(d.emoji).frame(width: 34, height: 34)
                                 .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(d.1).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
-                                Text(d.2).font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
+                                Text(d.dare).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
+                                Text(d.subtext).font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
                             }
                             Spacer()
-                            TogglePill(on: .constant(d.3))
+                            if d.subtext == "Custom" {
+                                Image(systemName: "trash")
+                                    .foregroundColor(Color(hex: "7a7a88"))
+                                    .onTapGesture { dareService.deleteDare(d) }
+                            }
                         }
                         .padding(.horizontal, 13).padding(.vertical, 12)
                         .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card))
@@ -49,6 +56,11 @@ struct DareCustomView: View {
                     Text("Add").font(jFont(14, .bold)).foregroundColor(JColor.cyanDark)
                         .padding(.horizontal, 13).padding(.vertical, 7)
                         .background(RoundedRectangle(cornerRadius: 10).fill(JColor.cyan))
+                        .onTapGesture {
+                            guard !newDareText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+                            dareService.addDare(newDareText, hasTimer: newDareHasTimer)
+                            newDareText = ""
+                        }
                 }
                 .padding(.horizontal, 13).padding(.vertical, 11)
                 .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card)
@@ -63,4 +75,5 @@ struct DareCustomView: View {
 #Preview {
     DareCustomView()
         .environmentObject(PartyFlow())
+        .environmentObject(DareService())
 }
