@@ -1,19 +1,31 @@
 import Foundation
 import FirebaseFirestore
+import FirebaseAuth
 
 class DareService: ObservableObject {
-    @Published var dares: [Dare] = []
-    private let db = Firestore.firestore()
-    private var listener: ListenerRegistration?
+    @Published var libraryDares: [Dare] = [] // default dares + user customs merged
+    @Published var poolDares: [Dare] = []
     
-    func fetchDares() {
-        listener = db.collection("dares").addSnapshotListener { [weak self] snapshot, error in
-            if let error = error {
-                print("Error fetching dares: \(error)")
-                return
-            }
-            guard let docs = snapshot?.documents else { return }
-            self?.dares = docs.compactMap { try? $0.data(as: Dare.self) }
+    private let db = Firestore.firestore()
+    private var defaultListener: ListenerRegistration?
+    private var userListener: ListenerRegistration?
+    private var defaultDaresCache: [Dare] = []
+    private var userDaresCache: [Dare] = []
+    
+    func fetchLibraryDares() {
+        // Shared defaults
+        defaultListener = db.collection("defaultDares").addSnapshotListener { [weak self] snapshot, error in
+            guard let self = self, let docs = snapshot?.documents else { return }
+            self.defaultDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
+            self.libraryDares = self.defaultDaresCache + self.userDaresCache
+        }
+        
+        // User's custom dares
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        userListener = db.collection("users").document(uid).collection("dares").addSnapshotListener { [weak self] snapshot, error in
+            guard let self = self, let docs = snapshot?.documents else { return }
+            self.userDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
+            self.libraryDares = self.defaultDaresCache + self.userDaresCache
         }
     }
     
@@ -34,13 +46,11 @@ class DareService: ObservableObject {
             }
         }
     }
-    
-    func randomDare() -> Dare? {
-        dares.randomElement()
-    }
-    
+ 
     deinit {
-        listener?.remove()
+        defaultListener?.remove()
+        userListener?.remove()
     }
+    
     
 }

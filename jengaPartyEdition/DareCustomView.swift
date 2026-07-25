@@ -1,4 +1,6 @@
 import SwiftUI
+import FirebaseCore
+import FirebaseFirestore
 
 struct DareCustomView: View {
 //    private let dares: [(String, String, String, Bool)] = [
@@ -8,9 +10,27 @@ struct DareCustomView: View {
 //        ("📸", "Let the group pick your selfie pose", "Social", false)
 //    ]
     @EnvironmentObject var dareService: DareService
-    @State private var newDareText = ""
-    @State private var newDareHasTimer = true
+    
+    @State private var activeTab = 0
+    
+//    @State private var newDareText = ""
+//    @State private var newDareHasTimer = true
 
+    //Emoji, DareText, isDefault Tag, is added to pool(not stored to db), is timed.
+//    @State private var customDares: [(String, String, String, Bool, Bool)] = [("","test","Custom",false, false)]
+//    @State private var defaultDares: [(String, String, String, Bool, Bool)] = []
+    
+    @State private var customEmoji: String = ""
+    @State private var customDareText: String = ""
+    
+    @State private var showTimedAlert = false
+    @State private var pendingEmoji = ""
+    @State private var pendingDare = ""
+    
+    var displayedDares: [Dare] {
+        activeTab == 0 ? dareService.libraryDares : dareService.poolDares
+    }
+    
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -18,22 +38,32 @@ struct DareCustomView: View {
             VStack(alignment: .leading, spacing: 0) {
                 BackHeader(title: "Dares")
 
-                SegBar(options: ["Library", "Added · 3"], activeIndex: 0).padding(.top, 16)
+                SegBar(options: ["Custom Library", "Current Pool"], activeIndex: activeTab).padding(.top, 16)
 
                 VStack(spacing: 9) {
-                    ForEach(dareService.dares) { d in
+                    ForEach(displayedDares) { d in
                         HStack(spacing: 11) {
                             Text(d.emoji).frame(width: 34, height: 34)
                                 .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: 4) {
                                 Text(d.dare).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
-                                Text(d.subtext).font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
+                                Text(d.subtext)
+                                    .font(jFont(10, .bold))
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 3)
+                                    .background(Capsule().fill(d.subtext == "Custom" ? Color(hex: "ff2d78") : Color(hex: "2d78ff")))
                             }
+                
                             Spacer()
                             if d.subtext == "Custom" {
                                 Image(systemName: "trash")
                                     .foregroundColor(Color(hex: "7a7a88"))
-                                    .onTapGesture { dareService.deleteDare(d) }
+                                    .onTapGesture {
+                                        if activeTab == 0 {
+                                            dareService.deleteDare(d)
+                                        }
+                                    }
                             }
                         }
                         .padding(.horizontal, 13).padding(.vertical, 12)
@@ -51,15 +81,36 @@ struct DareCustomView: View {
                 .foregroundColor(Color(hex: "6a7a86")).frame(maxWidth: .infinity).padding(.bottom, 10)
 
                 HStack(spacing: 9) {
+                    TextField("+", text: $customEmoji)
+                        .font(.system(size: 20))
+                        .foregroundColor(.white)
+                        .multilineTextAlignment(.center)
+                        .frame(width: 34, height: 34)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
+                        .onChange(of: customEmoji) {
+                            if customEmoji.count > 1 {
+                                customEmoji = String(customEmoji.suffix(1))
+                            }
+                        }
+                    
                     Text("Add your own dare…").font(jFont(14, .medium)).foregroundColor(Color(hex: "7a7a88"))
                     Spacer()
-                    Text("Add").font(jFont(14, .bold)).foregroundColor(JColor.cyanDark)
+                    Text("Add")
+                        .font(jFont(14, .bold)).foregroundColor(JColor.cyanDark)
                         .padding(.horizontal, 13).padding(.vertical, 7)
                         .background(RoundedRectangle(cornerRadius: 10).fill(JColor.cyan))
                         .onTapGesture {
-                            guard !newDareText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-                            dareService.addDare(newDareText, hasTimer: newDareHasTimer)
-                            newDareText = ""
+                            guard !customEmoji.isEmpty && !customDareText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+                            pendingEmoji = customEmoji
+                            pendingDare = customDareText
+                            showTimedAlert = true
+                        }
+                        .alert("Is this dare timed?", isPresented: $showTimedAlert) {
+                            Button("Yes") { addDareToDB(isTimed: true) }
+                            Button("No") { addDareToDB(isTimed: false) }
+                            Button("Cancel", role: .cancel) { }
+                        } message: {
+                            Text("Should this dare have a time limit?")
                         }
                 }
                 .padding(.horizontal, 13).padding(.vertical, 11)
@@ -69,6 +120,15 @@ struct DareCustomView: View {
             }
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
         }
+        .onAppear {
+            dareService.fetchLibraryDares()
+        }
+    }
+    
+    private func addDareToDB(isTimed:Bool) {
+        dareService.addDare(pendingDare, hasTimer: isTimed, emoji: pendingEmoji, subtext: "Custom" )
+        customEmoji = ""
+        customDareText = ""
     }
 }
 
