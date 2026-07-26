@@ -25,6 +25,8 @@
 		3DA3168030129038008610F1 /* GameModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167F30129031008610F1 /* GameModels.swift */; };
 		452E2B078C55ED6DE84AA96C /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EBE21D90670E3D6B1D385FE /* LoginView.swift */; };
 		4C3C54093014633600619134 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 4C3C54083014633600619134 /* .gitignore */; };
+		4C3C540B30159C5200619134 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3C540A30159C5200619134 /* UserProfile.swift */; };
+		4C3C540D30159D9500619134 /* ProfileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3C540C30159D9500619134 /* ProfileService.swift */; };
 		4C5C74E830144FF60002269C /* DareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5C74E730144FF60002269C /* DareService.swift */; };
 		4C5C74EA301451250002269C /* Dare.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5C74E9301451250002269C /* Dare.swift */; };
 		51C211C5ED6754DF4C784125 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D0755EB5325273AF3A9F31 /* Components.swift */; };
@@ -61,6 +63,8 @@
 		44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyHostView.swift; sourceTree = "<group>"; };
 		463481ECDBD4B10B9E1478A5 /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
 		4C3C54083014633600619134 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		4C3C540A30159C5200619134 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		4C3C540C30159D9500619134 /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
 		4C5C74E730144FF60002269C /* DareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DareService.swift; sourceTree = "<group>"; };
 		4C5C74E9301451250002269C /* Dare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dare.swift; sourceTree = "<group>"; };
 		529B38714E7E9D85BACDF0CB /* GameSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSetupView.swift; sourceTree = "<group>"; };
@@ -136,6 +140,7 @@
 				F1D0755EB5325273AF3A9F31 /* Components.swift */,
 				B4CE51D200D921F99CA76D27 /* DareCustomView.swift */,
 				4C5C74E730144FF60002269C /* DareService.swift */,
+				4C3C540A30159C5200619134 /* UserProfile.swift */,
 				4C5C74E9301451250002269C /* Dare.swift */,
 				95C361290E1D1185418C0D72 /* DarePopupView.swift */,
 				3DA3167230128CC6008610F1 /* GameManager.swift */,
@@ -156,6 +161,7 @@
 				6CADDFA33EF9E7C3537C1CDF /* PartyRootView.swift */,
 				2AC5FADFD3F97461712BDA83 /* PartySettings.swift */,
 				BAFC1552CFE1254D75BA310F /* ProfileView.swift */,
+				4C3C540C30159D9500619134 /* ProfileService.swift */,
 				B2CD4A8B6EA05314C582E2D9 /* PullSensor.swift */,
 				BDF62806D24BB995240971B2 /* PullView.swift */,
 				68386CD5F9180B10DB9872BC /* ResultsView.swift */,
@@ -262,6 +268,7 @@
 				010206CDF811FFDE6147605A /* PartyFlow.swift in Sources */,
 				0002E4A01F5FEC738CFFE32E /* PartyRootView.swift in Sources */,
 				1084898A968C2AB003F986C5 /* PartySettings.swift in Sources */,
+				4C3C540B30159C5200619134 /* UserProfile.swift in Sources */,
 				5C3343C78062219CE983B24F /* ProfileView.swift in Sources */,
 				3DA3167330128CCC008610F1 /* GameManager.swift in Sources */,
 				8FEE5F344C1D42E761478E50 /* PullSensor.swift in Sources */,
@@ -279,6 +286,7 @@
 				33637D9D1E51BC33B921E6E4 /* jengaPartyEditionApp.swift in Sources */,
 				94FEFB74956A6EC1E29DA253 /* GameState.swift in Sources */,
 				8B7ADB488D89B36980A3E9C6 /* TowerView2D.swift in Sources */,
+				4C3C540D30159D9500619134 /* ProfileService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

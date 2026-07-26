@@ -6,5 +6,11 @@ struct Dare: Identifiable, Codable {
     var dare: String
     var timer: Bool
     var emoji: String = "🎯"
-    var subtext: String = ""
+    var subtext: String = "Default"
+    
+    // Emoji & subtext have no Firestore equivalent in base-dares (defaulted above)
+    enum CodingKeys: String, CodingKey {
+        case dare = "Dare"
+        case timer = "Timed"
+    }
 }

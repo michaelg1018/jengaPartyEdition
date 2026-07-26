@@ -3,16 +3,22 @@ import FirebaseCore
 import FirebaseFirestore
 
 struct ProfileView: View {
-    private let stats: [(String, String, Color)] = [
-        ("12", "Games won", JColor.cyan),
-        ("48%", "Win rate", JColor.green),
-        ("37", "Dares done", JColor.yellow),
-        ("5", "Towers toppled", JColor.pinkLight)
-    ]
-
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var manager: GameManager
     @EnvironmentObject var dareService: DareService
+    @EnvironmentObject var profileService: ProfileService
+    
+    var stats: [(String, String, Color)] {
+        let wins = profileService.currentProfile?.wins ?? 0
+        let played = profileService.currentProfile?.gamesPlayed ?? 0
+        let winRate = played > 0 ? Int((Double(wins) / Double(played)) * 100) : 0
+        return [
+            ("\(wins)", "Games won", JColor.cyan),
+            ("\(winRate)", "Win rate", JColor.green),
+            ("37", "Dares done", JColor.yellow),
+            ("5", "Towers toppled", JColor.pinkLight)
+        ]
+    }
     
     var body: some View {
         ZStack {
@@ -79,6 +85,7 @@ struct ProfileView: View {
         }
         .onAppear {
             dareService.fetchLibraryDares()
+            profileService.fetchProfile()
         }
     }
 }
@@ -88,4 +95,5 @@ struct ProfileView: View {
         .environmentObject(PartyFlow())
         .environmentObject(GameManager())
         .environmentObject(DareService())
+        .environmentObject(ProfileService())
 }

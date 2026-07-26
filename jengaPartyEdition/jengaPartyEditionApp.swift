@@ -7,6 +7,7 @@ struct jengaPartyEditionApp: App {
     @StateObject private var gameManager = GameManager()
     @StateObject private var partyFlow = PartyFlow()
     @StateObject private var dareService = DareService()
+    @StateObject private var profileService = ProfileService()
     
     init() {
         FirebaseApp.configure()
@@ -17,6 +18,7 @@ struct jengaPartyEditionApp: App {
                 .environmentObject(gameManager)
                 .environmentObject(partyFlow)
                 .environmentObject(dareService)
+                .environmentObject(profileService)
         }
     }
 }

@@ -14,10 +14,15 @@ class DareService: ObservableObject {
     
     func fetchLibraryDares() {
         // Shared defaults
-        defaultListener = db.collection("defaultDares").addSnapshotListener { [weak self] snapshot, error in
-            guard let self = self, let docs = snapshot?.documents else { return }
-            self.defaultDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
-            self.libraryDares = self.defaultDaresCache + self.userDaresCache
+        defaultListener = db.collection("base-dares")
+            .addSnapshotListener { [weak self] snapshot, error in
+                if let error = error {
+                    print("Error fetching default dares: \(error)")
+                    return
+                }
+            guard let docs = snapshot?.documents else { return }
+            self?.defaultDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
+            self?.libraryDares = (self?.defaultDaresCache ?? []) + (self?.userDaresCache ?? [])
         }
         
         // User's custom dares

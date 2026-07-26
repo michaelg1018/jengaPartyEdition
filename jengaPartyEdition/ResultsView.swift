@@ -3,6 +3,10 @@ import SwiftUI
 struct ResultsView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var gameState: GameState
+    @EnvironmentObject var profileService: ProfileService // Profile sign-in information
+    @EnvironmentObject var manager: GameManager // Player on THIS device
+    
+    @State private var hasRecordedResult = false // Guards for .onAppear potentially double counting result
 
     var body: some View {
         ZStack {
@@ -52,6 +56,14 @@ struct ResultsView: View {
             }
             .padding(.horizontal, 20).padding(.top, 50).padding(.bottom, 22)
         }
+        .onAppear {
+            guard !hasRecordedResult else { return }  // Record ONCE (in case of background refresh)
+            hasRecordedResult = true
+            
+            // Ensure winner name matches profile name on this device
+            let didWin = gameState.champion == (manager.localPlayer?.name ?? "")
+            profileService.recordGameResults(won: didWin)
+        }
     }
 }
 
@@ -59,4 +71,6 @@ struct ResultsView: View {
     ResultsView()
         .environmentObject(PartyFlow())
         .environmentObject(GameState())
+        .environmentObject(ProfileService())
+        .environmentObject(GameManager())
 }

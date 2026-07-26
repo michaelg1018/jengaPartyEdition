@@ -3,6 +3,7 @@ import FirebaseAuth
 
 struct LoginView: View {
     @EnvironmentObject var flow: PartyFlow
+    @EnvironmentObject var profileService: ProfileService
     
     @State private var isRegisterMode = true
     @State private var displayName = ""
@@ -135,6 +136,7 @@ struct LoginView: View {
                 let changeRequest = result?.user.createProfileChangeRequest()
                 changeRequest?.displayName = displayName
                 changeRequest?.commitChanges { _ in
+                    profileService.createProfileIfNeeded(name: displayName)
                     flow.show(.home)
                 }
             }
@@ -145,6 +147,7 @@ struct LoginView: View {
                     errorMessage = error.localizedDescription
                     return
                 }
+                profileService.fetchProfile()
                 flow.show(.home)
             }
         }
@@ -154,4 +157,5 @@ struct LoginView: View {
 #Preview {
     LoginView()
         .environmentObject(PartyFlow())
+        .environmentObject(ProfileService())
 }

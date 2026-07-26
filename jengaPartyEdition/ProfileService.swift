@@ -1,0 +1,47 @@
+import Foundation
+import FirebaseFirestore
+import FirebaseAuth
+
+class ProfileService: ObservableObject {
+    @Published var currentProfile: UserProfile?
+    private let db = Firestore.firestore()
+    private var listener: ListenerRegistration?
+    
+    func fetchProfile() {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        listener = db.collection("users").document(uid)
+            .addSnapshotListener { [weak self] (snapshot, error) in
+                if let error = error {
+                    print("Error fetching profile: \(error)")
+                    return
+                }
+                guard let data = try? snapshot?.data(as: UserProfile.self) else { return }
+                self?.currentProfile = data
+            }
+    }
+    
+    func createProfileIfNeeded(name: String) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let ref = db.collection("users").document(uid)
+        ref.getDocument { snapshot, error in
+            if snapshot?.exists != true {
+                let newProfile = UserProfile(id: uid, name: name)
+                try? ref.setData(from: newProfile)
+            }
+        }
+    }
+    
+    func recordGameResults(won: Bool) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let ref = db.collection("users").document(uid)
+        ref.updateData([
+            "totalGames": FieldValue.increment(Int64(1)),
+            "totalWins": FieldValue.increment(Int64(won ? 1 : 0))
+        ])
+    }
+    
+    deinit {
+        listener?.remove()
+    }
+    
+}
