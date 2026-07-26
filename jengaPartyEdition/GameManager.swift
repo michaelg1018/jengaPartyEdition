@@ -31,6 +31,12 @@ class GameManager: ObservableObject {
         return room.players[room.currentTurn]?.name ?? ""
     }
 
+    // true when somebody in the room hit the points needed to win
+    var gameOver: Bool {
+        guard let room = currentRoom else { return false }
+        return room.scores.values.contains { $0 >= room.pointsToWin }
+    }
+
     init() {
         setupLocalPlayer()
         // loadMockDataForTesting() // Uncomment to test UI without Firebase
@@ -151,6 +157,8 @@ class GameManager: ObservableObject {
                 let turnOrder = data["turnOrder"] as? [String] ?? []
                 let currentTurn = data["currentTurn"] as? String ?? ""
                 let round = data["round"] as? Int ?? 1
+                let pointsToWin = data["pointsToWin"] as? Int ?? 5
+                let outPlayers = data["outPlayers"] as? [String] ?? []
 
                 var loadedScores: [String: Int] = [:]
                 if let scoresRaw = data["scores"] as? [String: Any] {
@@ -166,7 +174,9 @@ class GameManager: ObservableObject {
                     turnOrder: turnOrder,
                     currentTurn: currentTurn,
                     scores: loadedScores,
-                    round: round
+                    round: round,
+                    pointsToWin: pointsToWin,
+                    outPlayers: outPlayers
                 )
             }
         }
@@ -189,19 +199,36 @@ class GameManager: ObservableObject {
                 "turnOrder": ids,
                 "currentTurn": ids.first ?? "",
                 "scores": startScores,
-                "round": 1
+                "round": 1,
+                "pointsToWin": settings.pointsToWin,
+                "outPlayers": [String]()
             ])
     }
 
-    // move the turn to the next player in the order
+    // move the turn to the next player that isn't out
     func advanceTurn() {
         guard let code = currentRoomCode, let room = currentRoom else { return }
         let order = room.turnOrder
         guard !order.isEmpty else { return }
 
-        let index = order.firstIndex(of: room.currentTurn) ?? 0
-        let nextIndex = (index + 1) % order.count
-        ref.child("rooms").child(code).child("currentTurn").setValue(order[nextIndex])
+        var index = order.firstIndex(of: room.currentTurn) ?? 0
+        // step forward until we find someone still in, but dont loop forever
+        var tries = 0
+        repeat {
+            index = (index + 1) % order.count
+            tries += 1
+        } while room.outPlayers.contains(order[index]) && tries < order.count
+        ref.child("rooms").child(code).child("currentTurn").setValue(order[index])
+    }
+
+    // mark the current player as out for the rest of this round
+    func markOut() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        var outs = room.outPlayers
+        if !outs.contains(room.currentTurn) {
+            outs.append(room.currentTurn)
+        }
+        ref.child("rooms").child(code).child("outPlayers").setValue(outs)
     }
 
     // the tower fell. the player right before gets the point and a new round starts
@@ -220,7 +247,8 @@ class GameManager: ObservableObject {
         ref.child("rooms").child(code).updateChildValues([
             "scores": newScores,
             "round": room.round + 1,
-            "currentTurn": order.first ?? ""
+            "currentTurn": order.first ?? "",
+            "outPlayers": [String]()
         ])
     }
 
