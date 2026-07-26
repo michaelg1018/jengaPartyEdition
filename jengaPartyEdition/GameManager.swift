@@ -192,7 +192,18 @@ class GameManager: ObservableObject {
                 "round": 1
             ])
     }
-    
+
+    // move the turn to the next player in the order
+    func advanceTurn() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        let order = room.turnOrder
+        guard !order.isEmpty else { return }
+
+        let index = order.firstIndex(of: room.currentTurn) ?? 0
+        let nextIndex = (index + 1) % order.count
+        ref.child("rooms").child(code).child("currentTurn").setValue(order[nextIndex])
+    }
+
     // Leave & Cleanup Logic
     func leaveRoom() {
         roomRef?.removeAllObservers()

@@ -3,6 +3,7 @@ import SwiftUI
 struct DarePopupView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var gameState: GameState
+    @EnvironmentObject var manager: GameManager
     let dare: Dare
     
     @State private var secondsLeft: Int = 15
@@ -48,6 +49,7 @@ struct DarePopupView: View {
                     timerHandle?.invalidate()
                     // they did the dare so it's the next players turn
                     gameState.finishedDare()
+                    manager.advanceTurn()
                     flow.show(.game)
                 })
                     .padding(.top, 20)
@@ -57,6 +59,7 @@ struct DarePopupView: View {
                         timerHandle?.invalidate()
                         // they passed so they are out, move on
                         gameState.passedDare()
+                        manager.advanceTurn()
                         flow.show(.game)
                     }
             }
@@ -74,6 +77,7 @@ struct DarePopupView: View {
                     t.invalidate()
                     // time ran out, just count it as done and keep going
                     gameState.finishedDare()
+                    manager.advanceTurn()
                     flow.show(.game)
                 }
             }
@@ -88,4 +92,5 @@ struct DarePopupView: View {
     DarePopupView(dare: Dare(dare: "Do 10 jumping jacks!", timer: true, emoji: "🏃", subtext: "Active"))
         .environmentObject(PartyFlow())
         .environmentObject(GameState())
+        .environmentObject(GameManager())
 }
