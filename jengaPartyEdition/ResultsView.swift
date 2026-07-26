@@ -8,6 +8,30 @@ struct ResultsView: View {
     
     @State private var hasRecordedResult = false // Guards for .onAppear potentially double counting result
 
+    // the winner's name, from the room scores if we have them
+    private var winnerName: String {
+        if let room = manager.currentRoom, !room.scores.isEmpty {
+            let topId = room.scores.max { $0.value < $1.value }?.key ?? ""
+            return room.players[topId]?.name ?? ""
+        } else {
+            return gameState.champion
+        }
+    }
+
+    // everyone's name + score, best first
+    private var standingRows: [(String, Int)] {
+        if let room = manager.currentRoom, !room.scores.isEmpty {
+            let pairs = room.turnOrder.map { id in
+                (room.players[id]?.name ?? "?", room.scores[id] ?? 0)
+            }
+            return pairs.sorted { $0.1 > $1.1 }
+        } else {
+            return gameState.standings.map { name in
+                (name, gameState.scores[name] ?? 0)
+            }
+        }
+    }
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -16,23 +40,23 @@ struct ResultsView: View {
                 Text("🏆").font(.system(size: 50))
                 Text("CHAMPION").font(jFont(13, .bold)).tracking(3).foregroundColor(JColor.yellow).padding(.top, 4)
 
-                Text(String(gameState.champion.prefix(1))).font(jFont(32, .bold)).foregroundColor(.white)
+                Text(String(winnerName.prefix(1))).font(jFont(32, .bold)).foregroundColor(.white)
                     .frame(width: 74, height: 74)
                     .background(RoundedRectangle(cornerRadius: 22).fill(JColor.pink))
                     .padding(.top, 12)
 
-                Text("\(gameState.champion) — Champion!").font(jFont(30, .bold)).foregroundColor(.white).padding(.top, 10)
+                Text("\(winnerName) — Champion!").font(jFont(30, .bold)).foregroundColor(.white).padding(.top, 10)
                 Text("First to \(gameState.pointsToWin) points 🏆").font(jFont(13)).foregroundColor(JColor.textSecondary).padding(.top, 2)
 
                 VStack(spacing: 8) {
-                    ForEach(Array(gameState.standings.enumerated()), id: \.element) { index, name in
+                    ForEach(Array(standingRows.enumerated()), id: \.offset) { index, row in
                         HStack(spacing: 11) {
                             Text("\(index + 1)").font(jFont(14, .bold)).foregroundColor(Color(hex: "7a7a88")).frame(width: 24)
-                            Text(String(name.prefix(1))).font(jFont(13, .bold)).foregroundColor(.white)
+                            Text(String(row.0.prefix(1))).font(jFont(13, .bold)).foregroundColor(.white)
                                 .frame(width: 30, height: 30).background(RoundedRectangle(cornerRadius: 9).fill(JColor.purple))
-                            Text(name).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
+                            Text(row.0).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
                             Spacer()
-                            Text("\(gameState.scores[name] ?? 0)").font(jFont(14, .bold)).foregroundColor(JColor.yellow)
+                            Text("\(row.1)").font(jFont(14, .bold)).foregroundColor(JColor.yellow)
                         }
                         .padding(.horizontal, 13).padding(.vertical, 10)
                         .background(RoundedRectangle(cornerRadius: 13).fill(JColor.card))
@@ -61,7 +85,7 @@ struct ResultsView: View {
             hasRecordedResult = true
             
             // Ensure winner name matches profile name on this device
-            let didWin = gameState.champion == (manager.localPlayer?.name ?? "")
+            let didWin = winnerName == (manager.localPlayer?.name ?? "")
             profileService.recordGameResults(won: didWin)
         }
     }

@@ -5,6 +5,21 @@ struct RoundOverView: View {
     @EnvironmentObject var gameState: GameState
     @EnvironmentObject var profileService: ProfileService
     
+    @EnvironmentObject var manager: GameManager
+
+    // the name + score for each player, from the room if we have one
+    private var scoreRows: [(String, Int)] {
+        if let room = manager.currentRoom, !room.scores.isEmpty {
+            return room.turnOrder.map { id in
+                (room.players[id]?.name ?? "?", room.scores[id] ?? 0)
+            }
+        } else {
+            return gameState.players.map { name in
+                (name, gameState.scores[name] ?? 0)
+            }
+        }
+    }
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -30,8 +45,8 @@ struct RoundOverView: View {
                 .padding(.top, 20)
 
                 HStack(spacing: 7) {
-                    ForEach(gameState.players, id: \.self) { name in
-                        scoreBox("\(gameState.scores[name] ?? 0)", name, name == gameState.lastRoundWinner ? JColor.yellow : JColor.textSecondary)
+                    ForEach(scoreRows, id: \.0) { row in
+                        scoreBox("\(row.1)", row.0, row.0 == gameState.lastRoundWinner ? JColor.yellow : JColor.textSecondary)
                     }
                 }
                 .padding(.top, 9)
@@ -66,4 +81,5 @@ struct RoundOverView: View {
         .environmentObject(PartyFlow())
         .environmentObject(GameState())
         .environmentObject(ProfileService())
+        .environmentObject(GameManager())
 }
