@@ -204,6 +204,26 @@ class GameManager: ObservableObject {
         ref.child("rooms").child(code).child("currentTurn").setValue(order[nextIndex])
     }
 
+    // the tower fell. the player right before gets the point and a new round starts
+    func knockedTower() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        let order = room.turnOrder
+        guard !order.isEmpty else { return }
+
+        let index = order.firstIndex(of: room.currentTurn) ?? 0
+        let prevIndex = (index - 1 + order.count) % order.count
+        let winner = order[prevIndex]
+
+        var newScores = room.scores
+        newScores[winner] = (newScores[winner] ?? 0) + 1
+
+        ref.child("rooms").child(code).updateChildValues([
+            "scores": newScores,
+            "round": room.round + 1,
+            "currentTurn": order.first ?? ""
+        ])
+    }
+
     // Leave & Cleanup Logic
     func leaveRoom() {
         roomRef?.removeAllObservers()
