@@ -148,12 +148,22 @@ class GameManager: ObservableObject {
     // Transition Game State
     func startGame(settings:GameSettings) {
         guard let code = currentRoomCode, localPlayer?.isHost == true else { return }
+
+        // set the turn order from the players, sorted so every phone agrees
+        let ids = (currentRoom?.players.keys.sorted()) ?? []
+        var startScores: [String: Int] = [:]
+        for id in ids {
+            startScores[id] = 0
+        }
+
         ref.child("rooms").child(code).updateChildValues([
                 "gameState": "playing",
-                "settings": settings.toDictionary
+                "settings": settings.toDictionary,
+                "turnOrder": ids,
+                "currentTurn": ids.first ?? "",
+                "scores": startScores,
+                "round": 1
             ])
-        ref.child("rooms").child(code).child("gameState").setValue("playing")
-        
     }
     
     // Leave & Cleanup Logic
