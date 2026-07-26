@@ -10,6 +10,7 @@ struct Dare: Identifiable, Codable {
     
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self._id = try container.decode(DocumentID<String>.self, forKey: .id)
         dare = try container.decode(String.self, forKey: .dare)
         timer = try container.decode(Bool.self, forKey: .timer)
         emoji = try container.decodeIfPresent(String.self, forKey: .emoji) ?? "🎯"
@@ -17,6 +18,7 @@ struct Dare: Identifiable, Codable {
     }
     
     enum CodingKeys: String, CodingKey {
+        case id
         case dare = "Dare"
         case timer = "Timed"
         case emoji

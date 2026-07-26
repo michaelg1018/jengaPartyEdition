@@ -26,6 +26,7 @@ struct DareCustomView: View {
     @State private var showTimedAlert = false
     @State private var pendingEmoji = ""
     @State private var pendingDare = ""
+    @State private var addDareError: String?
     
     var displayedDares: [Dare] {
         activeTab == 0 ? dareService.libraryDares : dareService.poolDares
@@ -124,7 +125,11 @@ struct DareCustomView: View {
                         .padding(.horizontal, 13).padding(.vertical, 7)
                         .background(RoundedRectangle(cornerRadius: 10).fill(JColor.cyan))
                         .onTapGesture {
-                            guard !customEmoji.isEmpty && !customDareText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+                            guard !customEmoji.isEmpty && !customDareText.trimmingCharacters(in: .whitespaces).isEmpty else {
+                                addDareError = customEmoji.isEmpty ? "Add an emoji first" : "Enter your dare text"
+                                return
+                            }
+                            addDareError = nil
                             pendingEmoji = customEmoji
                             pendingDare = customDareText
                             showTimedAlert = true
