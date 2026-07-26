@@ -37,29 +37,28 @@ struct DareCustomView: View {
 
             VStack(alignment: .leading, spacing: 0) {
                 BackHeader(title: "Dares")
-
+                
                 SegBar(
                     options: ["Custom Library", "Current Pool"],
                     activeIndex: activeTab,
                     onSelect: { index in activeTab = index }
                 )
                 .padding(.top, 16)
-
-                VStack(spacing: 9) {
-                    ForEach(displayedDares) { d in
-                        HStack(spacing: 11) {
-                            Text(d.emoji).frame(width: 34, height: 34)
-                                .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(d.dare).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
-                                Text(d.subtext)
-                                    .font(jFont(10, .bold))
-                                    .foregroundColor(.white)
-                                    .padding(.horizontal, 7)
-                                    .padding(.vertical, 3)
-                                    .background(Capsule().fill(d.subtext == "Custom" ? Color(hex: "ff2d78") : Color(hex: "2d78ff")))
+                ScrollView {
+                    VStack(spacing: 9) {
+                        ForEach(displayedDares) { d in
+                            HStack(spacing: 11) {
+                                Text(d.emoji).frame(width: 34, height: 34)
+                                    .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(d.dare).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
+                                    Text(d.subtext)
+                                        .font(jFont(10, .bold))
+                                        .foregroundColor(.white)
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 3)
+                                        .background(Capsule().fill(d.subtext == "Custom" ? Color(hex: "ff2d78") : Color(hex: "2d78ff")))
                             }
-                
                             Spacer()
                             if d.subtext == "Custom" {
                                 Image(systemName: "trash")
@@ -76,7 +75,7 @@ struct DareCustomView: View {
                     }
                 }
                 .padding(.top, 14)
-
+            }
                 Spacer()
 
                 HStack(spacing: 7) {
@@ -151,9 +150,12 @@ struct DareCustomView: View {
     }
     
     private func addDareToDB(isTimed:Bool) {
+        print("added")
         dareService.addDare(pendingDare, hasTimer: isTimed, emoji: pendingEmoji, subtext: "Custom" )
         customEmoji = ""
         customDareText = ""
+        pendingEmoji = ""
+        pendingDare = ""
     }
 }
 

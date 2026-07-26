@@ -12,11 +12,12 @@ struct ProfileView: View {
         let wins = profileService.currentProfile?.wins ?? 0
         let played = profileService.currentProfile?.gamesPlayed ?? 0
         let winRate = played > 0 ? Int((Double(wins) / Double(played)) * 100) : 0
+        let towers = profileService.currentProfile?.towerFell ?? 0
         return [
             ("\(wins)", "Games won", JColor.cyan),
             ("\(winRate)", "Win rate", JColor.green),
-            ("37", "Dares done", JColor.yellow),
-            ("5", "Towers toppled", JColor.pinkLight)
+            ("\(played)", "Games Played", JColor.yellow),
+            ("\(towers)", "Towers toppled", JColor.pinkLight)
         ]
     }
     
@@ -28,21 +29,27 @@ struct ProfileView: View {
                 HStack {
                     BackHeader(title: "Profile")
                     Text("Sign out").font(jFont(13)).foregroundColor(JColor.pinkLight)
+                        .onTapGesture {
+                            //signs out
+                        }
                 }
 
                 HStack(spacing: 14) {
-                    Text(String((manager.localPlayer?.name ?? "P").prefix(1))).font(jFont(26, .bold)).foregroundColor(.white)
+                    let username = profileService.currentProfile?.name
+                    let creationDate = profileService.currentProfile?.createdAt
+                    Text(String((username ?? "P").prefix(1))).font(jFont(26, .bold)).foregroundColor(.white)
                         .frame(width: 60, height: 60)
                         .background(RoundedRectangle(cornerRadius: 18).fill(JColor.purple))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(manager.localPlayer?.name ?? "Player").font(jFont(20, .bold)).foregroundColor(.white)
-                        Text("@sam · joined Apr 2026").font(jFont(12.5)).foregroundColor(JColor.textSecondary)
+                        let joinDate = creationDate?.formatted(.dateTime.month(.abbreviated).year())
+                        Text("@\(username ?? "P") · joined \(joinDate ?? "today")").font(jFont(12.5)).foregroundColor(JColor.textSecondary)
                     }
                 }
                 .padding(.top, 18)
 
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                    ForEach(stats, id: \.0) { s in
+                    ForEach(stats, id: \.1) { s in
                         VStack(alignment: .leading, spacing: 1) {
                             Text(s.0).font(jFont(24, .bold)).foregroundColor(s.2)
                             Text(s.1).font(jFont(11.5)).foregroundColor(JColor.textSecondary)
@@ -54,7 +61,6 @@ struct ProfileView: View {
                 }
                 .padding(.top, 18)
                 .contentShape(Rectangle())
-                .onTapGesture { flow.show(.leaderboard) }
 
                 SectionLabel(text: "MY DARES").padding(.top, 18).padding(.bottom, 9)
 
@@ -82,10 +88,6 @@ struct ProfileView: View {
                 .foregroundColor(Color(hex: "6a7a86")).frame(maxWidth: .infinity)
             }
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
-        }
-        .onAppear {
-            dareService.fetchLibraryDares()
-            profileService.fetchProfile()
         }
     }
 }

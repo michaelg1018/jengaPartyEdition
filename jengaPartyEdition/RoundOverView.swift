@@ -3,7 +3,8 @@ import SwiftUI
 struct RoundOverView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var gameState: GameState
-
+    @EnvironmentObject var profileService: ProfileService
+    
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -64,4 +65,5 @@ struct RoundOverView: View {
     RoundOverView()
         .environmentObject(PartyFlow())
         .environmentObject(GameState())
+        .environmentObject(ProfileService())
 }

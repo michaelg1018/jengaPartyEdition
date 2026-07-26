@@ -85,7 +85,7 @@ struct DarePopupView: View {
 }
 
 #Preview {
-    DarePopupView(dare: Dare(dare: "Do 10 jumping jacks!", timer: true))
+    DarePopupView(dare: Dare(dare: "Do 10 jumping jacks!", timer: true, emoji: "🏃", subtext: "Active"))
         .environmentObject(PartyFlow())
         .environmentObject(GameState())
 }

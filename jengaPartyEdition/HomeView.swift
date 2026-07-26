@@ -3,6 +3,8 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var manager: GameManager
+    @EnvironmentObject var dareService: DareService
+    @EnvironmentObject var profileService: ProfileService
     
     var body: some View {
         ZStack {
@@ -56,6 +58,10 @@ struct HomeView: View {
             .padding(.top, 12)
             .padding(.bottom, 22)
         }
+        .onAppear {
+            dareService.fetchLibraryDares()
+            profileService.fetchProfile()
+        }
     }
 
     private func bigCard(title: String, subtitle: String, color: Color, shadow: Color,
@@ -91,4 +97,6 @@ struct HomeView: View {
     HomeView()
         .environmentObject(PartyFlow())
         .environmentObject(GameManager())
+        .environmentObject(DareService())
+        .environmentObject(ProfileService())
 }

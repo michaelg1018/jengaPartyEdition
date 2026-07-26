@@ -7,4 +7,5 @@ struct UserProfile: Identifiable, Codable {
     var wins: Int = 0
     var gamesPlayed: Int = 0
     var createdAt: Date = Date()
+    var towerFell: Int = 0
 }

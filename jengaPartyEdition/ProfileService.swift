@@ -40,6 +40,14 @@ class ProfileService: ObservableObject {
         ])
     }
     
+    func incTower(fell: Bool) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        if fell {
+            let ref = db.collection("users").document(uid)
+            ref.updateData(["towerFell": FieldValue.increment(Int64(1))])
+        }
+    }
+    
     deinit {
         listener?.remove()
     }

@@ -5,7 +5,8 @@ struct PullView: View {
     @EnvironmentObject var settings: PartySettings
     @EnvironmentObject var gameState: GameState
     @StateObject private var sensor = PullSensor()
-
+    @EnvironmentObject var profileService: ProfileService
+    
     private var bubbleShift: Double {
         min(sensor.tiltDegrees * 2.5, 55)
     }
@@ -79,6 +80,7 @@ struct PullView: View {
             } else if newValue == .knockedOver {
                 // they knocked the tower so the round is over
                 gameState.knockedTower()
+                profileService.incTower(fell: true)
                 flow.show(.roundOver)
             }
         }
@@ -90,4 +92,5 @@ struct PullView: View {
         .environmentObject(PartyFlow())
         .environmentObject(PartySettings())
         .environmentObject(GameState())
+        .environmentObject(ProfileService())
 }
