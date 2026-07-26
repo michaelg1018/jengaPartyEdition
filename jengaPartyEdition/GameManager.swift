@@ -19,7 +19,18 @@ class GameManager: ObservableObject {
     @Published var currentRoomCode: String? = nil
     @Published var currentRoom: GameRoom? = nil
     @Published var errorMessage: String? = nil
-    
+
+    // true when it's this phone's turn to pull
+    var isMyTurn: Bool {
+        currentRoom?.currentTurn == localPlayer?.id
+    }
+
+    // the name of whoever's turn it is
+    var currentTurnName: String {
+        guard let room = currentRoom else { return "" }
+        return room.players[room.currentTurn]?.name ?? ""
+    }
+
     init() {
         setupLocalPlayer()
         // loadMockDataForTesting() // Uncomment to test UI without Firebase
