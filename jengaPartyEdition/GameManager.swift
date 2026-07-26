@@ -31,6 +31,12 @@ class GameManager: ObservableObject {
         return room.players[room.currentTurn]?.name ?? ""
     }
 
+    // true when somebody in the room hit the points needed to win
+    var gameOver: Bool {
+        guard let room = currentRoom else { return false }
+        return room.scores.values.contains { $0 >= room.pointsToWin }
+    }
+
     init() {
         setupLocalPlayer()
         // loadMockDataForTesting() // Uncomment to test UI without Firebase
@@ -151,6 +157,7 @@ class GameManager: ObservableObject {
                 let turnOrder = data["turnOrder"] as? [String] ?? []
                 let currentTurn = data["currentTurn"] as? String ?? ""
                 let round = data["round"] as? Int ?? 1
+                let pointsToWin = data["pointsToWin"] as? Int ?? 5
 
                 var loadedScores: [String: Int] = [:]
                 if let scoresRaw = data["scores"] as? [String: Any] {
@@ -166,7 +173,8 @@ class GameManager: ObservableObject {
                     turnOrder: turnOrder,
                     currentTurn: currentTurn,
                     scores: loadedScores,
-                    round: round
+                    round: round,
+                    pointsToWin: pointsToWin
                 )
             }
         }
@@ -189,7 +197,8 @@ class GameManager: ObservableObject {
                 "turnOrder": ids,
                 "currentTurn": ids.first ?? "",
                 "scores": startScores,
-                "round": 1
+                "round": 1,
+                "pointsToWin": settings.pointsToWin
             ])
     }
 

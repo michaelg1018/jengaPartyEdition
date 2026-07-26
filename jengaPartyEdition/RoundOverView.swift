@@ -55,7 +55,9 @@ struct RoundOverView: View {
 
                 ChunkyButton(title: "Next Round ›", action: {
                     // if someone already won go to the results, otherwise keep playing
-                    if gameState.gameOver {
+                    // use the room scores when we have a room, else the local ones
+                    let over = manager.currentRoom != nil ? manager.gameOver : gameState.gameOver
+                    if over {
                         flow.show(.results)
                     } else {
                         flow.show(.nextRound)
