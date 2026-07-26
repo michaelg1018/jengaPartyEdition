@@ -136,10 +136,26 @@ class GameManager: ObservableObject {
                     }
                 }
                 
+                // pull the turn and score info out of the room
+                let turnOrder = data["turnOrder"] as? [String] ?? []
+                let currentTurn = data["currentTurn"] as? String ?? ""
+                let round = data["round"] as? Int ?? 1
+
+                var loadedScores: [String: Int] = [:]
+                if let scoresRaw = data["scores"] as? [String: Any] {
+                    for (pid, val) in scoresRaw {
+                        loadedScores[pid] = val as? Int ?? 0
+                    }
+                }
+
                 self.currentRoom = GameRoom(
                     hostId: hostId,
                     gameState: gameState,
-                    players: loadedPlayers
+                    players: loadedPlayers,
+                    turnOrder: turnOrder,
+                    currentTurn: currentTurn,
+                    scores: loadedScores,
+                    round: round
                 )
             }
         }
