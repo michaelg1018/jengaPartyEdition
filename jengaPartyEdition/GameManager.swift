@@ -19,7 +19,18 @@ class GameManager: ObservableObject {
     @Published var currentRoomCode: String? = nil
     @Published var currentRoom: GameRoom? = nil
     @Published var errorMessage: String? = nil
-    
+
+    // true when it's this phone's turn to pull
+    var isMyTurn: Bool {
+        currentRoom?.currentTurn == localPlayer?.id
+    }
+
+    // the name of whoever's turn it is
+    var currentTurnName: String {
+        guard let room = currentRoom else { return "" }
+        return room.players[room.currentTurn]?.name ?? ""
+    }
+
     init() {
         setupLocalPlayer()
         // loadMockDataForTesting() // Uncomment to test UI without Firebase
@@ -136,10 +147,26 @@ class GameManager: ObservableObject {
                     }
                 }
                 
+                // pull the turn and score info out of the room
+                let turnOrder = data["turnOrder"] as? [String] ?? []
+                let currentTurn = data["currentTurn"] as? String ?? ""
+                let round = data["round"] as? Int ?? 1
+
+                var loadedScores: [String: Int] = [:]
+                if let scoresRaw = data["scores"] as? [String: Any] {
+                    for (pid, val) in scoresRaw {
+                        loadedScores[pid] = val as? Int ?? 0
+                    }
+                }
+
                 self.currentRoom = GameRoom(
                     hostId: hostId,
                     gameState: gameState,
-                    players: loadedPlayers
+                    players: loadedPlayers,
+                    turnOrder: turnOrder,
+                    currentTurn: currentTurn,
+                    scores: loadedScores,
+                    round: round
                 )
             }
         }
@@ -148,14 +175,55 @@ class GameManager: ObservableObject {
     // Transition Game State
     func startGame(settings:GameSettings) {
         guard let code = currentRoomCode, localPlayer?.isHost == true else { return }
+
+        // set the turn order from the players, sorted so every phone agrees
+        let ids = (currentRoom?.players.keys.sorted()) ?? []
+        var startScores: [String: Int] = [:]
+        for id in ids {
+            startScores[id] = 0
+        }
+
         ref.child("rooms").child(code).updateChildValues([
                 "gameState": "playing",
-                "settings": settings.toDictionary
+                "settings": settings.toDictionary,
+                "turnOrder": ids,
+                "currentTurn": ids.first ?? "",
+                "scores": startScores,
+                "round": 1
             ])
-        ref.child("rooms").child(code).child("gameState").setValue("playing")
-        
     }
-    
+
+    // move the turn to the next player in the order
+    func advanceTurn() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        let order = room.turnOrder
+        guard !order.isEmpty else { return }
+
+        let index = order.firstIndex(of: room.currentTurn) ?? 0
+        let nextIndex = (index + 1) % order.count
+        ref.child("rooms").child(code).child("currentTurn").setValue(order[nextIndex])
+    }
+
+    // the tower fell. the player right before gets the point and a new round starts
+    func knockedTower() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        let order = room.turnOrder
+        guard !order.isEmpty else { return }
+
+        let index = order.firstIndex(of: room.currentTurn) ?? 0
+        let prevIndex = (index - 1 + order.count) % order.count
+        let winner = order[prevIndex]
+
+        var newScores = room.scores
+        newScores[winner] = (newScores[winner] ?? 0) + 1
+
+        ref.child("rooms").child(code).updateChildValues([
+            "scores": newScores,
+            "round": room.round + 1,
+            "currentTurn": order.first ?? ""
+        ])
+    }
+
     // Leave & Cleanup Logic
     func leaveRoom() {
         roomRef?.removeAllObservers()

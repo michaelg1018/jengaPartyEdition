@@ -44,4 +44,8 @@ struct GameRoom {
     var hostId: String             // The ID of the player who holds host privileges
     var gameState: String          // Controls screen flow (e.g., "lobby", "playing", "ended")
     var players: [String: Player]  // Dictionary tracking all players in the room keyed by their ID
+    var turnOrder: [String] = []   // player ids in the order they take turns
+    var currentTurn: String = ""   // id of the player whose turn it is right now
+    var scores: [String: Int] = [:] // points for each player id
+    var round: Int = 1             // what round the game is on
 }

@@ -4,6 +4,7 @@ struct PullView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var settings: PartySettings
     @EnvironmentObject var gameState: GameState
+    @EnvironmentObject var manager: GameManager
     @StateObject private var sensor = PullSensor()
     @EnvironmentObject var profileService: ProfileService
     
@@ -81,6 +82,7 @@ struct PullView: View {
                 // they knocked the tower so the round is over
                 gameState.knockedTower()
                 profileService.incTower(fell: true)
+                manager.knockedTower()
                 flow.show(.roundOver)
             }
         }
@@ -93,4 +95,5 @@ struct PullView: View {
         .environmentObject(PartySettings())
         .environmentObject(GameState())
         .environmentObject(ProfileService())
+        .environmentObject(GameManager())
 }
