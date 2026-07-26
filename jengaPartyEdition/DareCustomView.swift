@@ -38,7 +38,12 @@ struct DareCustomView: View {
             VStack(alignment: .leading, spacing: 0) {
                 BackHeader(title: "Dares")
 
-                SegBar(options: ["Custom Library", "Current Pool"], activeIndex: activeTab).padding(.top, 16)
+                SegBar(
+                    options: ["Custom Library", "Current Pool"],
+                    activeIndex: activeTab,
+                    onSelect: { index in activeTab = index }
+                )
+                .padding(.top, 16)
 
                 VStack(spacing: 9) {
                     ForEach(displayedDares) { d in
@@ -81,19 +86,39 @@ struct DareCustomView: View {
                 .foregroundColor(Color(hex: "6a7a86")).frame(maxWidth: .infinity).padding(.bottom, 10)
 
                 HStack(spacing: 9) {
-                    TextField("+", text: $customEmoji)
-                        .font(.system(size: 20))
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.center)
+                    ZStack {
+                        if customEmoji.isEmpty {
+                            Text("+")
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundColor(.white)
+                        }
+                        
+                        TextField("", text: $customEmoji)
+                            .font(.system(size: 20))
+                            .foregroundColor(.white)
+                            .multilineTextAlignment(.center)
+                        }
                         .frame(width: 34, height: 34)
                         .background(RoundedRectangle(cornerRadius: 10).fill(JColor.card2))
                         .onChange(of: customEmoji) {
-                            if customEmoji.count > 1 {
-                                customEmoji = String(customEmoji.suffix(1))
-                            }
+                        if customEmoji.count > 1 {
+                            customEmoji = String(customEmoji.suffix(1))
                         }
+                    }
                     
-                    Text("Add your own dare…").font(jFont(14, .medium)).foregroundColor(Color(hex: "7a7a88"))
+                    ZStack {
+                        if customDareText.isEmpty {
+                            Text("Add your own dare…")
+                                .font(jFont(14, .medium))
+                                .foregroundColor(Color(hex: "7a7a88"))
+                        }
+                        
+                        TextField("", text: $customDareText)
+                            .font(jFont(14, .medium))
+                            .foregroundColor(.white)
+                            .tint(.white)
+                    }
+                    
                     Spacer()
                     Text("Add")
                         .font(jFont(14, .bold)).foregroundColor(JColor.cyanDark)
@@ -119,9 +144,6 @@ struct DareCustomView: View {
                         .stroke(Color(hex: "3a3a4a"), style: StrokeStyle(lineWidth: 1.5, dash: [4]))))
             }
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
-        }
-        .onAppear {
-            dareService.fetchLibraryDares()
         }
     }
     

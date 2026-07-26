@@ -1,4 +1,6 @@
 import SwiftUI
+import FirebaseCore
+import FirebaseFirestore
 
 struct ProfileView: View {
     private let stats: [(String, String, Color)] = [
@@ -10,7 +12,8 @@ struct ProfileView: View {
 
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var manager: GameManager
-
+    @EnvironmentObject var dareService: DareService
+    
     var body: some View {
         ZStack {
             JColor.bgMenu.ignoresSafeArea()
@@ -53,7 +56,8 @@ struct ProfileView: View {
                     Text("✍️").frame(width: 38, height: 38)
                         .background(RoundedRectangle(cornerRadius: 11).fill(JColor.card2))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("8 custom dares").font(jFont(14.5)).foregroundColor(Color(hex: "eeeeee"))
+                        let dareCount = dareService.libraryDares.filter { $0.subtext == "Custom" }.count
+                        Text("\(dareCount) custom dares").font(jFont(14.5)).foregroundColor(Color(hex: "eeeeee"))
                         Text("Reused in every party you host").font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
                     }
                     Spacer()
@@ -61,6 +65,7 @@ struct ProfileView: View {
                 }
                 .padding(13)
                 .background(RoundedRectangle(cornerRadius: 14).fill(JColor.card))
+                .onTapGesture { flow.show(.dareCustom)}
 
                 Spacer()
 
@@ -72,6 +77,9 @@ struct ProfileView: View {
             }
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
         }
+        .onAppear {
+            dareService.fetchLibraryDares()
+        }
     }
 }
 
@@ -79,4 +87,5 @@ struct ProfileView: View {
     ProfileView()
         .environmentObject(PartyFlow())
         .environmentObject(GameManager())
+        .environmentObject(DareService())
 }
