@@ -144,6 +144,9 @@ struct DareCustomView: View {
                         .stroke(Color(hex: "3a3a4a"), style: StrokeStyle(lineWidth: 1.5, dash: [4]))))
             }
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
+            .onAppear {
+                dareService.fetchLibraryDares()
+            }
         }
     }
     
