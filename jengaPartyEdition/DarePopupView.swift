@@ -59,6 +59,7 @@ struct DarePopupView: View {
                         timerHandle?.invalidate()
                         // they passed so they are out, move on
                         gameState.passedDare()
+                        manager.markOut()
                         manager.advanceTurn()
                         flow.show(.game)
                     }
