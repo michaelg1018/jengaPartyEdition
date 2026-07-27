@@ -24,10 +24,10 @@
 | Firebase Auth (Login)       | Allows users to create accounts                                    | Michael (33%),      |
 | Firebase Firestore (Dares)  | Allows users to create dares and view default dares                | Michael (33%),      | 
 | Dare Creation               | Default set of dares                                               | Michael (33%),      |
-| Gameflow & Logic            | The brains of the game                                             | And more            |
+| Gameflow & Logic            | The brains of the game                                             | Zoe Yu              |
 | Multiplayer (Network)       | Allows game to be played with multiple people                      | And more            |
 | UI Design                   | Gave game visual appeal and life                                   | And more            |
-| Sound                       | Allows for game to play music during play (can be turned off)      | And more            |
+| Sound                       | Allows for game to play music during play (can be turned off)      | Zoe Yu              |
 | Haptics                     | Allows for game to make vibrations during play (can be turned off) | And more            |
 | Motion                      | What allows user to remove block and get a dare                    | And more            |
-| Settings                    | Allows user to adjuist game to their liking                        | And more            |
+| Settings                    | Allows user to adjuist game to their liking                        | Zoe Yu              |
