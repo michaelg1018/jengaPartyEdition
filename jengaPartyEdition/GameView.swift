@@ -21,6 +21,11 @@ struct GameView: View {
 
             VStack(spacing: 0) {
                 HStack {
+                    Text("Leave").font(jFont(13)).foregroundColor(JColor.pinkLight)
+                        .onTapGesture {
+                            manager.leaveRoom()
+                            flow.goHome()
+                        }
                     Text("Round \(manager.currentRoom?.round ?? 1)").font(jFont(13)).foregroundColor(JColor.textSecondary)
                     Spacer()
                     HStack(spacing: 6) {

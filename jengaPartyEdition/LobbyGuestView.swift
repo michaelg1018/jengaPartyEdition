@@ -24,6 +24,12 @@ struct LobbyGuestView: View {
                     Text("CONNECTED · party \(manager.currentRoomCode ?? "----")")
                         .font(jFont(12))
                         .foregroundColor(JColor.green)
+                    Spacer()
+                    Text("Leave").font(jFont(12)).foregroundColor(JColor.pinkLight)
+                        .onTapGesture {
+                            manager.leaveRoom()
+                            flow.goHome()
+                        }
                 }
 
                 Text("\(playerCount) \(playerCount == 1 ? "player" : "players") in the room")

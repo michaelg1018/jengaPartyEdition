@@ -23,6 +23,12 @@ struct LobbyHostView: View {
                     Text("ONLINE · share to invite")
                         .font(jFont(12))
                         .foregroundColor(JColor.green)
+                    Spacer()
+                    Text("Leave").font(jFont(12)).foregroundColor(JColor.pinkLight)
+                        .onTapGesture {
+                            manager.leaveRoom()
+                            flow.goHome()
+                        }
                 }
 
                 // Dynamic Room Code Box with Tap-to-Copy

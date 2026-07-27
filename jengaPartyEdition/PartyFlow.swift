@@ -37,4 +37,9 @@ final class PartyFlow: ObservableObject {
     func restart() {
         path.removeAll()
     }
+
+    // jump back to the home screen
+    func goHome() {
+        path = [.home]
+    }
 }
