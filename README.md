@@ -15,7 +15,8 @@
   - Have fun!
 </p>
 
-- Who Did What:
+**Who Did What**
+
 | Feature                     | Description                                                        | Who/Percentage      |
 | :---                        | :----:                                                             |                ---: |
 | Firebase Auth (Login)       | Allows users to create accounts                                    | Michael (33%),      |
