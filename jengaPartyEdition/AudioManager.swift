@@ -15,6 +15,12 @@ class AudioManager: ObservableObject {
 
     // 🎵 Call this to start playing music continuously
     func startBackgroundMusic() {
+        // Maintain user preference on music on/off
+        guard UserDefaults.standard.object(forKey: "musicOn") == nil
+            || UserDefaults.standard.bool(forKey: "musicOn") else {
+            return
+        }
+        
         guard musicPlayer == nil else {
             musicPlayer?.play()
             return

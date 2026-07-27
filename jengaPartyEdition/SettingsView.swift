@@ -20,6 +20,13 @@ struct SettingsView: View {
 
                 VStack(spacing: 0) {
                     toggleRow("Music", $settings.musicOn)
+                        .onChange(of: settings.musicOn) {_, isOn in
+                            if isOn {
+                                AudioManager.shared.startBackgroundMusic()
+                            } else {
+                                AudioManager.shared.pauseBackgroundMusic()
+                            }
+                        }
                     divider
                     VStack(spacing: 9) {
                         HStack {
