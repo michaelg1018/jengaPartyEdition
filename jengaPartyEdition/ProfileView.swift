@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import FirebaseAuth
 import FirebaseCore
 import FirebaseFirestore
 
@@ -37,7 +38,14 @@ struct ProfileView: View {
                     BackHeader(title: "Profile")
                     Text("Sign out").font(jFont(13)).foregroundColor(JColor.pinkLight)
                         .onTapGesture {
-                            //signs out
+                            // signs out
+                            do {
+                                try Auth.auth().signOut()
+                                profileService.currentProfile = nil
+                                flow.show(.login)
+                            } catch {
+                                print("Sign out failed: \(error.localizedDescription)")
+                            }
                         }
                 }
 
