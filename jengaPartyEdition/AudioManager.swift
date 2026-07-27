@@ -1,8 +1,8 @@
 //
+//  Jenga: Party Edition
 //  AudioManager.swift
-//  jengaPartyEdition
-//
-//  Created by Mosley, Jaylen A on 7/26/26.
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
 //
 
 import Foundation

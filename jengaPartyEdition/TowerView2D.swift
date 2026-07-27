@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  TowerView2D.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import SwiftUI
 
 struct TowerView2D: View {

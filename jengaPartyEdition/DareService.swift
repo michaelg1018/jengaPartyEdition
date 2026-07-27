@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  DareService.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import Foundation
 import FirebaseFirestore
 import FirebaseAuth
@@ -35,7 +42,6 @@ class DareService: ObservableObject {
                 }
                 guard let self = self, let docs = snapshot?.documents else { return }
                 self.userDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
-                print("User dares decoded:", self.userDaresCache.map { ($0.id ?? "NIL", $0.dare) }) // debug print
                 self.libraryDares = self.defaultDaresCache + self.userDaresCache  // all
             }
     }
@@ -44,7 +50,6 @@ class DareService: ObservableObject {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         print("addDare: uid is \(uid)")
         let newDare = Dare(dare: text, timer: hasTimer, emoji: emoji, subtext: subtext)
-//        libraryDares.append(newDare)
         do {
             _ = try db.collection("users").document(uid).collection("dares").addDocument(from: newDare)
         } catch {
@@ -55,10 +60,6 @@ class DareService: ObservableObject {
     func deleteDare(_ dare: Dare) {
         guard let uid = Auth.auth().currentUser?.uid, let id = dare.id else { return }
         db.collection("users").document(uid).collection("dares").document(id).delete { error in
-//        libraryDares.removeAll { $0.id == dare.id }
-//        poolDares.removeAll { $0.id == dare.id }
-//        
-//        db.collection("dares").document(id).delete { error in
             if let error = error {
                 print("Error deleting dare: \(error)")
             }

@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  ProfileService.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import Foundation
 import FirebaseFirestore
 import FirebaseAuth

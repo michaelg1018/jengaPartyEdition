@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  jengaPartyEditionApp.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import SwiftUI
 import FirebaseCore
 

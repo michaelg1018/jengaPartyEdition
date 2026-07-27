@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  DareCustomView.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import SwiftUI
 import FirebaseCore
 import FirebaseFirestore
@@ -12,13 +19,6 @@ struct DareCustomView: View {
     @EnvironmentObject var dareService: DareService
     
     @State private var activeTab = 0
-    
-//    @State private var newDareText = ""
-//    @State private var newDareHasTimer = true
-
-    //Emoji, DareText, isDefault Tag, is added to pool(not stored to db), is timed.
-//    @State private var customDares: [(String, String, String, Bool, Bool)] = [("","test","Custom",false, false)]
-//    @State private var defaultDares: [(String, String, String, Bool, Bool)] = []
     
     @State private var customEmoji: String = ""
     @State private var customDareText: String = ""

@@ -1,3 +1,10 @@
+//
+//  Jenga: Party Edition
+//  GameState.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import SwiftUI
 
 class GameState: ObservableObject {

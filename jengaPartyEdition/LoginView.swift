@@ -1,9 +1,17 @@
+//
+//  Jenga: Party Edition
+//  LoginView.swift
+//  Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
+//  Course: CS371L
+//
+
 import SwiftUI
 import FirebaseAuth
 
 struct LoginView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var profileService: ProfileService
+    @EnvironmentObject var settings: PartySettings
     
     @State private var isRegisterMode = true
     @State private var displayName = ""
@@ -41,15 +49,6 @@ struct LoginView: View {
                         .padding(.horizontal, 14).padding(.vertical, 12)
                         .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(JColor.cyan, lineWidth: 1.5))
-//                    HStack {
-//                        (Text("Sam").foregroundColor(.white) + Text("|").foregroundColor(JColor.cyan))
-//                            .font(jFont(15))
-//                        Spacer()
-//                        Text("✓ available").font(jFont(11.5)).foregroundColor(JColor.green)
-//                    }
-//                    .padding(.horizontal, 14).padding(.vertical, 12)
-//                    .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
-//                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(JColor.cyan, lineWidth: 1.5))
                 }
                     
                 fieldLabel("EMAIL")
@@ -68,14 +67,6 @@ struct LoginView: View {
                     .padding(.horizontal, 14).padding(.vertical, 12)
                     .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
                 
-//                HStack {
-//                    Text("••••••••").font(jFont(15, .medium)).tracking(2).foregroundColor(Color(hex: "cfcfd6"))
-//                    Spacer()
-//                    Text("👁").font(.system(size: 14)).opacity(0.55)
-//                }
-//                .padding(.horizontal, 14).padding(.vertical, 12)
-//                .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
-                
                 if let errorMessage {
                     Text(errorMessage)
                         .font(jFont(12))
@@ -88,14 +79,6 @@ struct LoginView: View {
                     action: { handleAuth() })
                 .padding(.top, 18)
                 .disabled(isLoading)
-
-//                Button(action: { flow.show(.home) }) {
-//                    Text(" Sign in with Apple")
-//                        .font(jFont(15, .bold)).foregroundColor(.black)
-//                        .frame(maxWidth: .infinity).padding(.vertical, 13)
-//                        .background(RoundedRectangle(cornerRadius: 15).fill(Color.white))
-//                }
-//                .padding(.top, 11)
 
                 Spacer()
 
@@ -111,6 +94,7 @@ struct LoginView: View {
             // if firebase still has us signed in, skip the login and go home
             if Auth.auth().currentUser != nil {
                 profileService.fetchProfile()
+                settings.startSyncing()
                 flow.goHome()
             }
         }
@@ -121,13 +105,6 @@ struct LoginView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 14).padding(.bottom, 7)
     }
-
-//    private func textField(_ t: String) -> some View {
-//        Text(t).font(jFont(15, .medium)).foregroundColor(Color(hex: "cfcfd6"))
-//            .frame(maxWidth: .infinity, alignment: .leading)
-//            .padding(.horizontal, 14).padding(.vertical, 12)
-//            .background(RoundedRectangle(cornerRadius: 12).fill(JColor.card))
-//    }
     
     private func handleAuth(){
         errorMessage = nil
@@ -144,6 +121,7 @@ struct LoginView: View {
                 changeRequest?.displayName = displayName
                 changeRequest?.commitChanges { _ in
                     profileService.createProfileIfNeeded(name: displayName)
+                    settings.startSyncing()
                     flow.show(.home)
                 }
             }
@@ -155,6 +133,7 @@ struct LoginView: View {
                     return
                 }
                 profileService.fetchProfile()
+                settings.startSyncing()
                 flow.show(.home)
             }
         }
@@ -165,4 +144,5 @@ struct LoginView: View {
     LoginView()
         .environmentObject(PartyFlow())
         .environmentObject(ProfileService())
+        .environmentObject(PartySettings())
 }
