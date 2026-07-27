@@ -21,9 +21,9 @@
 
 | Feature                     | Description                                                        | Who/Percentage                  |
 | :---                        | :----:                                                             |                             ---:|
-| Firebase Auth (Login)       | Allows users to create accounts                                    | Michael(33%),                   |
-| Firebase Firestore (Dares)  | Allows users to create dares and view default dares                | Michael(33%),                   | 
-| Dare Creation               | Default set of dares                                               | Michael(33%), Zoe Yu (33%)      |
+| Firebase Auth (Login)       | Allows users to create accounts                                    | Michael (33%),                  |
+| Firebase Firestore (Dares)  | Allows users to create dares and view default dares                | Michael (33%),                  | 
+| Dare Creation               | Default set of dares                                               | Michael (33%), Zoe Yu (33%)     |
 | Gameflow & Logic            | The brains of the game                                             | Zoe Yu(33%)                     |
 | Multiplayer (Network)       | Allows game to be played with multiple people                      | And more                        |
 | UI Design                   | Gave game visual appeal and life                                   | And more                        |
