@@ -49,7 +49,6 @@ struct HomeView: View {
                 Spacer()
 
                 HStack(spacing: 10) {
-                    smallTile("How to Play")
                     smallTile("⚙ Settings")
                         .onTapGesture { flow.show(.settings) }
                 }

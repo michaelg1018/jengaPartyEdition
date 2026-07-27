@@ -44,6 +44,16 @@ struct DareCustomView: View {
             VStack(alignment: .leading, spacing: 0) {
                 BackHeader(title: "Dares")
                 
+                
+                // Need to add where:
+                //  current pool is custom dares and saved in database (deleting there deletes forever), is automatically in library pool
+                //  library pool is all default dares (deleting here only deletes for current game)
+                //  create pop up for deleting custom dare
+                
+                // Add timer for towel block pulling
+                
+                // Add button to give up dare and lose
+                
                 SegBar(
                     options: ["Custom Library", "Current Pool"],
                     activeIndex: activeTab,

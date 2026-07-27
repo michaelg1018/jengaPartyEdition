@@ -19,6 +19,7 @@ enum PartyScreen: Hashable {
     case nextRound
     case spectator
     case results
+    // case howToPlay // for how to play screen
 }
 
 final class PartyFlow: ObservableObject {
