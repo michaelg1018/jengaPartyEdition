@@ -2,12 +2,14 @@
 
 ##### Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
 
-- Dependencies:
+**Dependencies**
+
 1. Most Recent Xcode Version: 1.130.0 (Not too important)
 2. Most Recent Swift Version: Swift 6.3 (Not too important)
 3. Firebase: Firestore, Auth, Core
 
-- Special Instruction:
+**Special Instruction**
+
 <p>
   - Make account
   - Have another player make account and join with party code
