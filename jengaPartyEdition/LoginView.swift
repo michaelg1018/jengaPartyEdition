@@ -107,6 +107,13 @@ struct LoginView: View {
             }
             .padding(.horizontal, 22).padding(.top, 20).padding(.bottom, 22)
         }
+        .onAppear {
+            // if firebase still has us signed in, skip the login and go home
+            if Auth.auth().currentUser != nil {
+                profileService.fetchProfile()
+                flow.goHome()
+            }
+        }
     }
 
     private func fieldLabel(_ t: String) -> some View {
