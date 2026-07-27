@@ -12,7 +12,7 @@ Jenga: Party Edition is a multiplayer party game for iOS built with SwiftUI. Pla
 - Swift 5 language version (Xcode 26 / Swift 6.3 toolchain)
 - iOS 17.0 or newer (deployment target)
 - Firebase, added through Swift Package Manager (resolves automatically on open): FirebaseAuth, FirebaseCore, FirebaseFirestore, FirebaseDatabase (Realtime Database)
-- Apple frameworks used: SwiftUI, CoreMotion (the block pull), AVFoundation (background music)
+- Apple frameworks used: SwiftUI, CoreMotion (the block pull), AVFoundation (background music), Gesture Recognition (drag and tap gesture), Multithreading (multiplayer/networking)
 
 There are no CocoaPods to install. Firebase comes in as a Swift Package, so Xcode pulls it down on its own the first time the project opens.
 
