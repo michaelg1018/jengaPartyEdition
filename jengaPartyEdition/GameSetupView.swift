@@ -3,6 +3,7 @@ import SwiftUI
 struct GameSetupView: View {
     @EnvironmentObject var flow: PartyFlow
     @EnvironmentObject var manager: GameManager
+    @EnvironmentObject var dareService: DareService
     @EnvironmentObject var gameState: GameState
 
     // variable for game settings
@@ -31,7 +32,7 @@ struct GameSetupView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Customize Dares").font(jFont(14.5)).foregroundColor(JColor.yellow)
-                        Text("12 dares active").font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
+                        Text("\(dareService.libraryDares.count) dares active").font(jFont(11, .medium)).foregroundColor(Color(hex: "7a7a88"))
                     }
                     Spacer()
                     Text("›").font(jFont(18, .bold)).foregroundColor(JColor.yellow)
