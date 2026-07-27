@@ -28,6 +28,9 @@ struct DareCustomView: View {
     @State private var pendingDare = ""
     @State private var addDareError: String?
     
+    @State private var pendingDeleteDare: Dare?
+    @State private var showDeleteConfirm = false
+    
     var displayedDares: [Dare] {
         if activeTab == 0 {
             return dareService.libraryDares.filter { $0.subtext == "Custom"}
@@ -44,18 +47,8 @@ struct DareCustomView: View {
             VStack(alignment: .leading, spacing: 0) {
                 BackHeader(title: "Dares")
                 
-                
-                // Need to add where:
-                //  current pool is custom dares and saved in database (deleting there deletes forever), is automatically in library pool
-                //  library pool is all default dares (deleting here only deletes for current game)
-                //  create pop up for deleting custom dare
-                
-                // Add timer for towel block pulling
-                
-                // Add button to give up dare and lose
-                
                 SegBar(
-                    options: ["Custom Library", "Current Pool"],
+                    options: ["Custom Library", "All Dares"],
                     activeIndex: activeTab,
                     onSelect: { index in activeTab = index }
                 )
@@ -80,9 +73,8 @@ struct DareCustomView: View {
                                 Image(systemName: "trash")
                                     .foregroundColor(Color(hex: "7a7a88"))
                                     .onTapGesture {
-                                        if activeTab == 0 {
-                                            dareService.deleteDare(d)
-                                        }
+                                        pendingDeleteDare = d
+                                        showDeleteConfirm = true
                                     }
                             }
                         }
@@ -165,6 +157,16 @@ struct DareCustomView: View {
             .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 20)
             .onAppear {
                 dareService.fetchLibraryDares()
+            }
+            
+            // Delete confirmation of dare
+            .alert("Delete this dare?", isPresented: $showDeleteConfirm, presenting: pendingDeleteDare) { dare in
+                Button("Delete", role: .destructive) {
+                    dareService.deleteDare(dare)
+                }
+                Button("Cancel", role: .cancel) { }
+            } message: { dare in
+                Text("\"\(dare.dare)\" will be permanently deleted and can't be undone.")
             }
         }
     }
