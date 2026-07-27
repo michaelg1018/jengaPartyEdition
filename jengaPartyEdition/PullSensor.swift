@@ -31,7 +31,8 @@ final class PullSensor: ObservableObject {
             self.tiltDegrees = tilt
             self.isLevel = tilt < self.levelThreshold
             if self.isLevel && data.userAcceleration.x > 0.05 {
-                self.slideProgress = min(self.slideProgress + data.userAcceleration.x * 0.05, 1)
+                // bump this number up if it still needs too much movement
+                self.slideProgress = min(self.slideProgress + data.userAcceleration.x * 0.3, 1)
             }
             if self.slideProgress >= 1 {
                 self.result = .success
