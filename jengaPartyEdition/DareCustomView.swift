@@ -29,7 +29,12 @@ struct DareCustomView: View {
     @State private var addDareError: String?
     
     var displayedDares: [Dare] {
-        activeTab == 0 ? dareService.libraryDares : dareService.poolDares
+        if activeTab == 0 {
+            return dareService.libraryDares.filter { $0.subtext == "Custom"}
+
+        } else {
+            return dareService.libraryDares
+        }
     }
     
     var body: some View {
