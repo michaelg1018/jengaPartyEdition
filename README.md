@@ -6,7 +6,7 @@
 
 1. Most Recent Xcode Version: 1.130.0 (Not too important)
 2. Most Recent Swift Version: Swift 6.3 (Not too important)
-3. Firebase: Firestore, Auth, Core
+3. Frameworks - Firebase: Firestore, Auth, Core
 
 **Special Instruction**
 
