@@ -12,7 +12,7 @@ class GameState: ObservableObject {
     @Published var currentDare = Dare(dare: "Do 10 jumping jacks!", timer: true, emoji: "🏃", subtext: "Active")
     @Published var lastRoundWinner = ""
     @Published var lastKnockedBy = ""
-
+    
     //a few dares to use if the database ones aren't loaded
     let defaultDares: [Dare] = [
         Dare(dare: "Do 10 jumping jacks!", timer: true, emoji: "🏃", subtext: "Active"),

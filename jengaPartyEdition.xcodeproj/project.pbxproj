@@ -16,6 +16,8 @@
 		352CED491D8A6A60E1C46ECF /* LobbyHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */; };
 		3B8D4A82366DD7902B3CA61F /* DareCustomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CE51D200D921F99CA76D27 /* DareCustomView.swift */; };
 		3CE046AE99BEDD60F8B20B72 /* LeaderboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654FA2359E4B4C0A6EE6767A /* LeaderboardView.swift */; };
+		3D0E5BAA3016F065005C7CD6 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0E5BA93016F05D005C7CD6 /* AudioManager.swift */; };
+		3D0E5BAD3016F6D7005C7CD6 /* backgroudMusic.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 3D0E5BAB3016F0F9005C7CD6 /* backgroudMusic.mp3 */; };
 		3D5530FE301472CA00CDF373 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3D5530FD301472CA00CDF373 /* GoogleService-Info.plist */; };
 		3DA3167330128CCC008610F1 /* GameManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA3167230128CC6008610F1 /* GameManager.swift */; };
 		3DA3167830128FDF008610F1 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3DA3167730128FDF008610F1 /* FirebaseAuth */; };
@@ -57,6 +59,8 @@
 		2533962EC17DF8B60CC0874E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2AC5FADFD3F97461712BDA83 /* PartySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartySettings.swift; sourceTree = "<group>"; };
 		3BE4BA599AD3F743985BB8A3 /* jengaPartyEditionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = jengaPartyEditionApp.swift; sourceTree = "<group>"; };
+		3D0E5BA93016F05D005C7CD6 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		3D0E5BAB3016F0F9005C7CD6 /* backgroudMusic.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = backgroudMusic.mp3; sourceTree = "<group>"; };
 		3D5530FD301472CA00CDF373 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		3DA3167230128CC6008610F1 /* GameManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameManager.swift; sourceTree = "<group>"; };
 		3DA3167F30129031008610F1 /* GameModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModels.swift; sourceTree = "<group>"; };
@@ -154,6 +158,8 @@
 				EBBB5DBC3319E267AABE6159 /* JoinCodeView.swift */,
 				654FA2359E4B4C0A6EE6767A /* LeaderboardView.swift */,
 				9296E8DA7F8468CEBCC2BFE3 /* LobbyGuestView.swift */,
+				3D0E5BAB3016F0F9005C7CD6 /* backgroudMusic.mp3 */,
+				3D0E5BA93016F05D005C7CD6 /* AudioManager.swift */,
 				44FD08AAE2303BE6022549E9 /* LobbyHostView.swift */,
 				7EBE21D90670E3D6B1D385FE /* LoginView.swift */,
 				785186DE7BE1DD8F0610F387 /* NextRoundView.swift */,
@@ -239,6 +245,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3D0E5BAD3016F6D7005C7CD6 /* backgroudMusic.mp3 in Resources */,
 				0F657439394B748E06D9D83F /* Assets.xcassets in Resources */,
 				4C3C54093014633600619134 /* .gitignore in Resources */,
 				3D5530FE301472CA00CDF373 /* GoogleService-Info.plist in Resources */,
@@ -258,6 +265,7 @@
 				65405CF311D6625D89364799 /* GameSetupView.swift in Sources */,
 				D8D134157F1009B0E34A4631 /* GameView.swift in Sources */,
 				C97B9F1594251381AF4E184E /* Haptics.swift in Sources */,
+				3D0E5BAA3016F065005C7CD6 /* AudioManager.swift in Sources */,
 				5FE190E09FE3AA9921724880 /* HomeView.swift in Sources */,
 				D779A20CC14612D8770B148A /* JoinCodeView.swift in Sources */,
 				3CE046AE99BEDD60F8B20B72 /* LeaderboardView.swift in Sources */,

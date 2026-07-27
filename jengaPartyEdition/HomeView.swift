@@ -5,6 +5,7 @@ struct HomeView: View {
     @EnvironmentObject var manager: GameManager
     @EnvironmentObject var dareService: DareService
     @EnvironmentObject var profileService: ProfileService
+    @EnvironmentObject var settings: PartySettings
     
     var body: some View {
         ZStack {
@@ -60,6 +61,10 @@ struct HomeView: View {
         .onAppear {
             dareService.fetchLibraryDares()
             profileService.fetchProfile()
+            
+            AudioManager.shared.startBackgroundMusic()
+            
+            
         }
     }
 
@@ -98,4 +103,5 @@ struct HomeView: View {
         .environmentObject(GameManager())
         .environmentObject(DareService())
         .environmentObject(ProfileService())
+        .environmentObject(PartySettings())
 }

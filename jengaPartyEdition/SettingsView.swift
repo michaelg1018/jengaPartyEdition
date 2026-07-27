@@ -21,8 +21,6 @@ struct SettingsView: View {
                 VStack(spacing: 0) {
                     toggleRow("Music", $settings.musicOn)
                     divider
-                    toggleRow("Sound effects", $settings.soundOn)
-                    divider
                     VStack(spacing: 9) {
                         HStack {
                             Text("Volume").font(jFont(13)).foregroundColor(Color(hex: "aaaaaa"))
