@@ -19,15 +19,15 @@
 
 **Who Did What**
 
-| Feature                     | Description                                                        | Who/Percentage     |
-| :---                        | :----:                                                             |                ---:|
-| Firebase Auth (Login)       | Allows users to create accounts                                    | Michael(33%),      |
-| Firebase Firestore (Dares)  | Allows users to create dares and view default dares                | Michael(33%),      | 
-| Dare Creation               | Default set of dares                                               | Michael(33%), Zoe Yu (33%)|
-| Gameflow & Logic            | The brains of the game                                             | Zoe Yu(33%)         |
-| Multiplayer (Network)       | Allows game to be played with multiple people                      | And more            |
-| UI Design                   | Gave game visual appeal and life                                   | And more            |
-| Sound                       | Allows for game to play music during play (can be turned off)      | And more            |
-| Haptics                     | Allows for game to make vibrations during play (can be turned off) | And more            |
-| Motion                      | What allows user to remove block and get a dare                    | And more            |
-| Settings                    | Allows user to adjuist game to their liking                        | Zoe Yu(33%)         |
+| Feature                     | Description                                                        | Who/Percentage                  |
+| :---                        | :----:                                                             |                             ---:|
+| Firebase Auth (Login)       | Allows users to create accounts                                    | Michael(33%),                   |
+| Firebase Firestore (Dares)  | Allows users to create dares and view default dares                | Michael(33%),                   | 
+| Dare Creation               | Default set of dares                                               | Michael(33%), Zoe Yu (33%)      |
+| Gameflow & Logic            | The brains of the game                                             | Zoe Yu(33%)                     |
+| Multiplayer (Network)       | Allows game to be played with multiple people                      | And more                        |
+| UI Design                   | Gave game visual appeal and life                                   | And more                        |
+| Sound                       | Allows for game to play music during play (can be turned off)      | And more                        |
+| Haptics                     | Allows for game to make vibrations during play (can be turned off) | And more                        |
+| Motion                      | What allows user to remove block and get a dare                    | And more                        |
+| Settings                    | Allows user to adjuist game to their liking                        | Zoe Yu(33%)                     |
