@@ -35,8 +35,8 @@ class ProfileService: ObservableObject {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let ref = db.collection("users").document(uid)
         ref.updateData([
-            "totalGames": FieldValue.increment(Int64(1)),
-            "totalWins": FieldValue.increment(Int64(won ? 1 : 0))
+            "gamesPlayed": FieldValue.increment(Int64(1)),
+            "wins": FieldValue.increment(Int64(won ? 1 : 0))
         ])
     }
     
