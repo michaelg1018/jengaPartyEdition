@@ -81,12 +81,14 @@ class GameManager: ObservableObject {
                     self.errorMessage = error.localizedDescription
                 } else {
                     self.currentRoomCode = roomCode
+                    // if the app closes, take this player out of the room automatically
+                    self.ref.child("rooms").child(roomCode).child("players").child(player.id).onDisconnectRemoveValue()
                     self.listenToRoom(code: roomCode)
                 }
             }
         }
     }
-    
+
     // Join Game
     func joinRoom(code: String) {
         guard let player = localPlayer else { return }
@@ -114,6 +116,8 @@ class GameManager: ObservableObject {
                             self.errorMessage = error.localizedDescription
                         } else {
                             self.currentRoomCode = cleanCode
+                            // auto-remove this player if their app disconnects
+                            self.ref.child("rooms").child(cleanCode).child("players").child(player.id).onDisconnectRemoveValue()
                             self.listenToRoom(code: cleanCode)
                         }
                     }
@@ -257,14 +261,11 @@ class GameManager: ObservableObject {
         roomRef?.removeAllObservers()
         roomRef = nil
         
+        // just take ourselves out, don't nuke the whole room or everyone else gets kicked
         if let code = currentRoomCode, let playerId = localPlayer?.id {
             ref.child("rooms").child(code).child("players").child(playerId).removeValue()
-            
-            if localPlayer?.isHost == true {
-                ref.child("rooms").child(code).removeValue()
-            }
         }
-        
+
         self.currentRoomCode = nil
         self.currentRoom = nil
         self.localPlayer?.isHost = false
