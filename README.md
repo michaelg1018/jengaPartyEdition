@@ -11,10 +11,10 @@
 **Special Instruction**
 
 <p>
-  - Make account
-  - Have another player make account and join with party code
-  - Set dares
-  - Have fun!
+  - Make account<br>
+  - Have another player make account and join with party code<br>
+  - Set dares<br>
+  - Have fun!<br>
 </p>
 
 **Who Did What**
