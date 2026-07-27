@@ -50,4 +50,6 @@ struct GameRoom {
     var round: Int = 1             // what round the game is on
     var pointsToWin: Int = 5       // points needed to win the game
     var outPlayers: [String] = []  // ids of players that passed and are out this round
+    var winCondition: String = "Survivor"
+    var turnTimerSeconds: Int = 0
 }

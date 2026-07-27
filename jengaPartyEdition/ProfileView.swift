@@ -41,7 +41,7 @@ struct ProfileView: View {
                         .frame(width: 60, height: 60)
                         .background(RoundedRectangle(cornerRadius: 18).fill(JColor.purple))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(manager.localPlayer?.name ?? "Player").font(jFont(20, .bold)).foregroundColor(.white)
+                        Text(username ?? "Player").font(jFont(20, .bold)).foregroundColor(.white)
                         let joinDate = creationDate?.formatted(.dateTime.month(.abbreviated).year())
                         Text("@\(username ?? "P") · joined \(joinDate ?? "today")").font(jFont(12.5)).foregroundColor(JColor.textSecondary)
                     }

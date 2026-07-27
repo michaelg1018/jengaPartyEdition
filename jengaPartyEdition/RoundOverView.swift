@@ -20,6 +20,19 @@ struct RoundOverView: View {
         }
     }
 
+    private var isElimination: Bool {
+        manager.currentRoom?.winCondition == "Elimination"
+    }
+    private var cardName: String {
+        isElimination ? gameState.lastKnockedBy : gameState.lastRoundWinner
+    }
+    private var cardLine: String {
+        isElimination ? "\(gameState.lastKnockedBy) is out!" : "\(gameState.lastRoundWinner) gets the point"
+    }
+    private var cardSub: String {
+        isElimination ? "knocked the tower over" : "Round winner · +1 point"
+    }
+
     var body: some View {
         ZStack {
             JColor.bg.ignoresSafeArea()
@@ -31,25 +44,29 @@ struct RoundOverView: View {
                     .multilineTextAlignment(.center).padding(.top, 5)
 
                 HStack(spacing: 11) {
-                    Text(String(gameState.lastRoundWinner.prefix(1))).font(jFont(16, .bold)).foregroundColor(.white)
+                    Text(String(cardName.prefix(1))).font(jFont(16, .bold)).foregroundColor(.white)
                         .frame(width: 38, height: 38).background(RoundedRectangle(cornerRadius: 11).fill(JColor.pink))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(gameState.lastRoundWinner) gets the point").font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
-                        Text("Round winner · +1 point").font(jFont(11.5, .medium)).foregroundColor(JColor.green)
+                        Text(cardLine).font(jFont(14)).foregroundColor(Color(hex: "eeeeee"))
+                        Text(cardSub).font(jFont(11.5, .medium)).foregroundColor(JColor.green)
                     }
                     Spacer()
-                    Text("+1").font(jFont(20, .bold)).foregroundColor(JColor.green)
+                    if !isElimination {
+                        Text("+1").font(jFont(20, .bold)).foregroundColor(JColor.green)
+                    }
                 }
                 .padding(.horizontal, 14).padding(.vertical, 12)
                 .background(RoundedRectangle(cornerRadius: 16).fill(JColor.card))
                 .padding(.top, 20)
 
-                HStack(spacing: 7) {
-                    ForEach(scoreRows, id: \.0) { row in
-                        scoreBox("\(row.1)", row.0, row.0 == gameState.lastRoundWinner ? JColor.yellow : JColor.textSecondary)
+                if !isElimination {
+                    HStack(spacing: 7) {
+                        ForEach(scoreRows, id: \.0) { row in
+                            scoreBox("\(row.1)", row.0, row.0 == gameState.lastRoundWinner ? JColor.yellow : JColor.textSecondary)
+                        }
                     }
+                    .padding(.top, 9)
                 }
-                .padding(.top, 9)
 
                 Spacer()
 

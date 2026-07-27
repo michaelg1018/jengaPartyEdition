@@ -7,6 +7,7 @@
 
 import Foundation
 import FirebaseDatabase
+import FirebaseAuth
 
 @MainActor
 class GameManager: ObservableObject {
@@ -31,10 +32,23 @@ class GameManager: ObservableObject {
         return room.players[room.currentTurn]?.name ?? ""
     }
 
-    // true when somebody in the room hit the points needed to win
     var gameOver: Bool {
         guard let room = currentRoom else { return false }
+        if room.winCondition == "Elimination" {
+            let stillIn = room.turnOrder.filter { !room.outPlayers.contains($0) }
+            return stillIn.count <= 1
+        }
         return room.scores.values.contains { $0 >= room.pointsToWin }
+    }
+
+    var championName: String {
+        guard let room = currentRoom else { return "" }
+        if room.winCondition == "Elimination" {
+            let stillIn = room.turnOrder.filter { !room.outPlayers.contains($0) }
+            return room.players[stillIn.first ?? ""]?.name ?? ""
+        }
+        let topId = room.scores.max { $0.value < $1.value }?.key ?? ""
+        return room.players[topId]?.name ?? ""
     }
 
     init() {
@@ -60,6 +74,9 @@ class GameManager: ObservableObject {
     func createRoom() {
         guard var player = localPlayer else { return }
         player.isHost = true
+        if let dn = Auth.auth().currentUser?.displayName, !dn.isEmpty {
+            player.name = dn
+        }
         self.localPlayer = player
         
         let allowedChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -91,7 +108,11 @@ class GameManager: ObservableObject {
 
     // Join Game
     func joinRoom(code: String) {
-        guard let player = localPlayer else { return }
+        guard var player = localPlayer else { return }
+        if let dn = Auth.auth().currentUser?.displayName, !dn.isEmpty {
+            player.name = dn
+        }
+        self.localPlayer = player
         let cleanCode = code.uppercased().trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard !cleanCode.isEmpty else {
@@ -163,6 +184,8 @@ class GameManager: ObservableObject {
                 let round = data["round"] as? Int ?? 1
                 let pointsToWin = data["pointsToWin"] as? Int ?? 5
                 let outPlayers = data["outPlayers"] as? [String] ?? []
+                let winCondition = data["winCondition"] as? String ?? "Survivor"
+                let turnTimerSeconds = data["turnTimerSeconds"] as? Int ?? 0
 
                 var loadedScores: [String: Int] = [:]
                 if let scoresRaw = data["scores"] as? [String: Any] {
@@ -180,7 +203,9 @@ class GameManager: ObservableObject {
                     scores: loadedScores,
                     round: round,
                     pointsToWin: pointsToWin,
-                    outPlayers: outPlayers
+                    outPlayers: outPlayers,
+                    winCondition: winCondition,
+                    turnTimerSeconds: turnTimerSeconds
                 )
             }
         }
@@ -205,7 +230,9 @@ class GameManager: ObservableObject {
                 "scores": startScores,
                 "round": 1,
                 "pointsToWin": settings.pointsToWin,
-                "outPlayers": [String]()
+                "outPlayers": [String](),
+                "winCondition": settings.winCondition,
+                "turnTimerSeconds": settings.turnTimerSeconds
             ])
     }
 
@@ -235,25 +262,44 @@ class GameManager: ObservableObject {
         ref.child("rooms").child(code).child("outPlayers").setValue(outs)
     }
 
-    // the tower fell. the player right before gets the point and a new round starts
     func knockedTower() {
         guard let code = currentRoomCode, let room = currentRoom else { return }
         let order = room.turnOrder
         guard !order.isEmpty else { return }
 
         let index = order.firstIndex(of: room.currentTurn) ?? 0
-        let prevIndex = (index - 1 + order.count) % order.count
-        let winner = order[prevIndex]
 
-        var newScores = room.scores
-        newScores[winner] = (newScores[winner] ?? 0) + 1
+        if room.winCondition == "Elimination" {
+            var outs = room.outPlayers
+            if !outs.contains(room.currentTurn) {
+                outs.append(room.currentTurn)
+            }
+            var nextIndex = index
+            var tries = 0
+            repeat {
+                nextIndex = (nextIndex + 1) % order.count
+                tries += 1
+            } while outs.contains(order[nextIndex]) && tries < order.count
 
-        ref.child("rooms").child(code).updateChildValues([
-            "scores": newScores,
-            "round": room.round + 1,
-            "currentTurn": order.first ?? "",
-            "outPlayers": [String]()
-        ])
+            ref.child("rooms").child(code).updateChildValues([
+                "outPlayers": outs,
+                "currentTurn": order[nextIndex],
+                "round": room.round + 1
+            ])
+        } else {
+            let prevIndex = (index - 1 + order.count) % order.count
+            let winner = order[prevIndex]
+
+            var newScores = room.scores
+            newScores[winner] = (newScores[winner] ?? 0) + 1
+
+            ref.child("rooms").child(code).updateChildValues([
+                "scores": newScores,
+                "round": room.round + 1,
+                "currentTurn": order.first ?? "",
+                "outPlayers": [String]()
+            ])
+        }
     }
 
     // Leave & Cleanup Logic

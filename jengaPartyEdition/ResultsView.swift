@@ -10,9 +10,8 @@ struct ResultsView: View {
 
     // the winner's name, from the room scores if we have them
     private var winnerName: String {
-        if let room = manager.currentRoom, !room.scores.isEmpty {
-            let topId = room.scores.max { $0.value < $1.value }?.key ?? ""
-            return room.players[topId]?.name ?? ""
+        if manager.currentRoom != nil {
+            return manager.championName
         } else {
             return gameState.champion
         }

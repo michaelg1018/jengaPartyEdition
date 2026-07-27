@@ -5,6 +5,13 @@ struct GameView: View {
     @EnvironmentObject var gameState: GameState
     @EnvironmentObject var manager: GameManager
 
+    @State private var secondsLeft: Int = 0
+    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    private var timerOn: Bool {
+        (manager.currentRoom?.turnTimerSeconds ?? 0) > 0
+    }
+
     // show the pull ui when it's my turn (or single device with no room yet)
     private var showPull: Bool {
         manager.currentRoom == nil || manager.isMyTurn
@@ -54,6 +61,13 @@ struct GameView: View {
                     }
                 }
 
+                if timerOn {
+                    Text("⏱ \(secondsLeft)s")
+                        .font(jFont(14, .bold))
+                        .foregroundColor(secondsLeft <= 5 ? JColor.pinkLight : JColor.cyan)
+                        .padding(.top, 8)
+                }
+
                 HStack(spacing: 10) {
                     Text("Tower:").font(jFont(13)).foregroundColor(JColor.textSecondary)
                     SliderTrack(fraction: .constant(0.62), color: JColor.yellow)
@@ -71,6 +85,25 @@ struct GameView: View {
             .padding(.horizontal, 18)
             .padding(.top, 12)
             .padding(.bottom, 20)
+            .onAppear { resetTimer() }
+            .onChange(of: manager.currentRoom?.currentTurn) { _, _ in resetTimer() }
+            .onReceive(ticker) { _ in tick() }
+        }
+    }
+
+    private func resetTimer() {
+        secondsLeft = manager.currentRoom?.turnTimerSeconds ?? 0
+    }
+
+    private func tick() {
+        guard timerOn else { return }
+        if secondsLeft > 1 {
+            secondsLeft -= 1
+        } else if secondsLeft == 1 {
+            secondsLeft = 0
+            if manager.isMyTurn {
+                manager.advanceTurn()
+            }
         }
     }
 

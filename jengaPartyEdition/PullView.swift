@@ -7,7 +7,14 @@ struct PullView: View {
     @EnvironmentObject var manager: GameManager
     @StateObject private var sensor = PullSensor()
     @EnvironmentObject var profileService: ProfileService
-    
+
+    @State private var secondsLeft: Int = 0
+    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    private var timerOn: Bool {
+        (manager.currentRoom?.turnTimerSeconds ?? 0) > 0
+    }
+
     private var bubbleShift: Double {
         min(sensor.tiltDegrees * 2.5, 55)
     }
@@ -42,6 +49,13 @@ struct PullView: View {
                     .foregroundColor(sensor.isLevel ? JColor.green : JColor.pinkLight)
                     .padding(.top, 14)
 
+                if timerOn {
+                    Text("⏱ \(secondsLeft)s")
+                        .font(jFont(14, .bold))
+                        .foregroundColor(secondsLeft <= 5 ? JColor.pinkLight : JColor.cyan)
+                        .padding(.top, 6)
+                }
+
                 Spacer()
 
                 VStack(spacing: 7) {
@@ -70,14 +84,30 @@ struct PullView: View {
         }
         .onAppear {
             sensor.levelThreshold = 15 - settings.sensitivity * 10
+            secondsLeft = manager.currentRoom?.turnTimerSeconds ?? 0
             sensor.start()
         }
         .onDisappear { sensor.stop() }
+        .onReceive(ticker) { _ in
+            guard timerOn, sensor.result == .none else { return }
+            if secondsLeft > 1 {
+                secondsLeft -= 1
+            } else if secondsLeft == 1 {
+                secondsLeft = 0
+                sensor.stop()
+                manager.advanceTurn()
+                flow.show(.game)
+            }
+        }
         .onChange(of: sensor.result) { _, newValue in
             if newValue == .success {
-                // pulled the block ok, now they have to do a dare
                 gameState.pulledBlock()
-                flow.show(.darePopup)
+                if Bool.random() {
+                    flow.show(.darePopup)
+                } else {
+                    manager.advanceTurn()
+                    flow.show(.game)
+                }
             } else if newValue == .knockedOver {
                 // they knocked the tower so the round is over
                 gameState.knockedTower()

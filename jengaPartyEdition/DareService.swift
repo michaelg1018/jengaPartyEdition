@@ -22,8 +22,7 @@ class DareService: ObservableObject {
                 }
                 guard let self = self, let docs = snapshot?.documents else { return }
                 self.defaultDaresCache = docs.compactMap { try? $0.data(as: Dare.self) }
-                print("Default dares decoded:", self.defaultDaresCache.map { ($0.id ?? "NIL", $0.dare) }) // debug print
-                self.poolDares = self.defaultDaresCache + self.userDaresCache
+                self.libraryDares = self.defaultDaresCache + self.userDaresCache
             }
         
         // User's custom dares
