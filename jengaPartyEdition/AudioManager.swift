@@ -21,7 +21,7 @@ class AudioManager: ObservableObject {
         }
 
         // Locate music file in bundle
-        guard let url = Bundle.main.url(forResource: "backgroundMusic", withExtension: "mp3") else {
+        guard let url = Bundle.main.url(forResource: "backgroudMusic", withExtension: "mp3") else {
             print("⚠️ Background music file not found in bundle.")
             return
         }
