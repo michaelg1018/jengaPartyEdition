@@ -1,4 +1,4 @@
-# Team 4: Jenga: Party Edition**
+# Team 4: Jenga: Party Edition
 
 ##### Members: Jaylen Mosley, Joaquin Pena, Michael Garza, Zoe Yu
 
