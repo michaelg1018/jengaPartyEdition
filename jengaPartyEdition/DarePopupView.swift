@@ -61,7 +61,10 @@ struct DarePopupView: View {
                 })
                     .padding(.top, 20)
 
-                Text("I pass 😬 — I'm out").font(jFont(14)).foregroundColor(JColor.pinkLight).padding(.top, 10)
+                Text("I pass 😬 — I'm out").font(jFont(14)).foregroundColor(JColor.pinkLight)
+                    .padding(.top, 10)
+                    .padding(.vertical, 8).padding(.horizontal, 24)
+                    .contentShape(Rectangle())
                     .onTapGesture {
                         timerHandle?.invalidate()
                         // they passed so they are out, move on
