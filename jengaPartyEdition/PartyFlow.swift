@@ -50,4 +50,9 @@ final class PartyFlow: ObservableObject {
     func goHome() {
         path = [.home]
     }
+
+    // jump to a single screen, clearing whatever was stacked
+    func goTo(_ screen: PartyScreen) {
+        path = [screen]
+    }
 }

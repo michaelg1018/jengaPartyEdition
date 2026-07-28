@@ -57,7 +57,7 @@ struct DarePopupView: View {
                     // they did the dare so it's the next players turn
                     gameState.finishedDare()
                     manager.advanceTurn()
-                    flow.show(.game)
+                    flow.goTo(.game)
                 })
                     .padding(.top, 20)
 
@@ -68,7 +68,7 @@ struct DarePopupView: View {
                         gameState.passedDare()
                         manager.markOut()
                         manager.advanceTurn()
-                        flow.show(.game)
+                        flow.goTo(.game)
                     }
             }
             .padding(24)
@@ -86,7 +86,7 @@ struct DarePopupView: View {
                     // time ran out, just count it as done and keep going
                     gameState.finishedDare()
                     manager.advanceTurn()
-                    flow.show(.game)
+                    flow.goTo(.game)
                 }
             }
         }

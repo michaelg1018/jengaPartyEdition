@@ -14,6 +14,14 @@ struct RoundOverView: View {
     
     @EnvironmentObject var manager: GameManager
 
+    private var myId: String { manager.localPlayer?.id ?? "" }
+    private var activeIds: [String] { manager.activePlayerIds }
+    private var iAmActive: Bool { activeIds.contains(myId) }
+    private var iAmReady: Bool { manager.currentRoom?.readyPlayers.contains(myId) ?? false }
+    private var readyCount: Int {
+        activeIds.filter { manager.currentRoom?.readyPlayers.contains($0) ?? false }.count
+    }
+
     // the name + score for each player, from the room if we have one
     private var scoreRows: [(String, Int)] {
         if let room = manager.currentRoom, !room.scores.isEmpty {
@@ -30,14 +38,35 @@ struct RoundOverView: View {
     private var isElimination: Bool {
         manager.currentRoom?.winCondition == "Elimination"
     }
+    private var timedOut: Bool {
+        manager.currentRoom?.lastEndReason == "timeout"
+    }
+    private var knockedBy: String {
+        manager.currentRoom?.lastKnockedBy ?? gameState.lastKnockedBy
+    }
+    private var roundWinner: String {
+        manager.currentRoom?.lastRoundWinner ?? gameState.lastRoundWinner
+    }
+    private var topEmoji: String {
+        timedOut ? "⏰" : "💥"
+    }
+    private var topLabel: String {
+        timedOut ? "TIME'S UP" : "TOWER DOWN"
+    }
+    private var headline: String {
+        timedOut ? "\(knockedBy) ran out of time!" : "\(knockedBy) knocked it over!"
+    }
     private var cardName: String {
-        isElimination ? gameState.lastKnockedBy : gameState.lastRoundWinner
+        isElimination ? knockedBy : roundWinner
     }
     private var cardLine: String {
-        isElimination ? "\(gameState.lastKnockedBy) is out!" : "\(gameState.lastRoundWinner) gets the point"
+        isElimination ? "\(knockedBy) is out!" : "\(roundWinner) gets the point"
     }
     private var cardSub: String {
-        isElimination ? "knocked the tower over" : "Round winner · +1 point"
+        if isElimination {
+            return timedOut ? "ran out of time" : "knocked the tower over"
+        }
+        return "Round winner · +1 point"
     }
 
     var body: some View {
@@ -45,9 +74,9 @@ struct RoundOverView: View {
             JColor.bg.ignoresSafeArea()
 
             VStack(spacing: 0) {
-                Text("💥").font(.system(size: 42))
-                Text("TOWER DOWN").font(jFont(13, .bold)).tracking(3).foregroundColor(JColor.pinkLight).padding(.top, 2)
-                Text("\(gameState.lastKnockedBy) knocked it over!").font(jFont(25, .bold)).foregroundColor(.white)
+                Text(topEmoji).font(.system(size: 42))
+                Text(topLabel).font(jFont(13, .bold)).tracking(3).foregroundColor(JColor.pinkLight).padding(.top, 2)
+                Text(headline).font(jFont(25, .bold)).foregroundColor(.white)
                     .multilineTextAlignment(.center).padding(.top, 5)
 
                 HStack(spacing: 11) {
@@ -69,7 +98,7 @@ struct RoundOverView: View {
                 if !isElimination {
                     HStack(spacing: 7) {
                         ForEach(scoreRows, id: \.0) { row in
-                            scoreBox("\(row.1)", row.0, row.0 == gameState.lastRoundWinner ? JColor.yellow : JColor.textSecondary)
+                            scoreBox("\(row.1)", row.0, row.0 == roundWinner ? JColor.yellow : JColor.textSecondary)
                         }
                     }
                     .padding(.top, 9)
@@ -77,16 +106,23 @@ struct RoundOverView: View {
 
                 Spacer()
 
-                ChunkyButton(title: "Next Round ›", action: {
-                    // if someone already won go to the results, otherwise keep playing
-                    // use the room scores when we have a room, else the local ones
-                    let over = manager.currentRoom != nil ? manager.gameOver : gameState.gameOver
-                    if over {
-                        flow.show(.results)
+                if iAmActive {
+                    if iAmReady {
+                        Text("Ready ✓ · waiting for others  (\(readyCount)/\(activeIds.count))")
+                            .font(jFont(15, .bold)).foregroundColor(JColor.green)
+                            .frame(maxWidth: .infinity).padding(16)
+                            .background(RoundedRectangle(cornerRadius: 18).fill(JColor.card))
                     } else {
-                        flow.show(.nextRound)
+                        ChunkyButton(title: "I'm Ready", color: JColor.green, shadow: JColor.greenShadow, textColor: Color(hex: "06301a"), action: {
+                            manager.markReady()
+                        })
                     }
-                })
+                } else {
+                    Text("Waiting for players…  (\(readyCount)/\(activeIds.count))")
+                        .font(jFont(15)).foregroundColor(JColor.textSecondary)
+                        .frame(maxWidth: .infinity).padding(16)
+                        .background(RoundedRectangle(cornerRadius: 18).fill(JColor.card))
+                }
             }
             .padding(.horizontal, 20).padding(.top, 40).padding(.bottom, 18)
         }

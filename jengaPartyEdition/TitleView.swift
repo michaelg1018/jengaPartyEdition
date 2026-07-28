@@ -45,7 +45,10 @@ struct TitleView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture {
-            flow.show(.login)
+            // only start once, so tapping a few times doesnt stack screens
+            if flow.path.isEmpty {
+                flow.show(.login)
+            }
         }
     }
 }

@@ -20,6 +20,11 @@ class GameManager: ObservableObject {
     @Published var currentRoomCode: String? = nil
     @Published var currentRoom: GameRoom? = nil
     @Published var errorMessage: String? = nil
+    @Published private(set) var clock: Int = 0  // bumps every second so timer labels refresh
+
+    private var serverOffset: Double = 0        // firebase server time minus our local time (ms)
+    private var lastTimeoutAt: Date = .distantPast  // stops a timeout firing twice, but lets it retry
+    private var ticker: Timer?
 
     // true when it's this phone's turn to pull
     var isMyTurn: Bool {
@@ -29,7 +34,7 @@ class GameManager: ObservableObject {
     // the name of whoever's turn it is
     var currentTurnName: String {
         guard let room = currentRoom else { return "" }
-        return room.players[room.currentTurn]?.name ?? ""
+        return room.players[room.currentTurn]?.name ?? "Someone"
     }
 
     var gameOver: Bool {
@@ -51,9 +56,53 @@ class GameManager: ObservableObject {
         return room.players[topId]?.name ?? ""
     }
 
+    // players still in the round (present and not knocked out)
+    var activePlayerIds: [String] {
+        guard let room = currentRoom else { return [] }
+        return room.turnOrder.filter { room.players[$0] != nil && !room.outPlayers.contains($0) }
+    }
+
     init() {
         setupLocalPlayer()
         // loadMockDataForTesting() // Uncomment to test UI without Firebase
+
+        // keep our clock lined up with firebase's server time
+        ref.child(".info/serverTimeOffset").observe(.value) { [weak self] snap in
+            Task { @MainActor in
+                self?.serverOffset = (snap.value as? Double) ?? 0
+            }
+        }
+        startTicker()
+    }
+
+    // one shared once-a-second tick that refreshes timers and handles turn timeouts
+    private func startTicker() {
+        ticker = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            Task { @MainActor in
+                guard let self = self else { return }
+                self.clock &+= 1
+                guard let room = self.currentRoom,
+                      room.gameState == "playing",
+                      room.turnTimerSeconds > 0,
+                      room.turnStartedAt > 0 else { return }
+                // my time ran out so i knock the tower. the cooldown keeps it from
+                // firing twice but still lets it retry if the first one didn't take
+                if self.turnSecondsLeft() == 0 && self.isMyTurn
+                    && Date().timeIntervalSince(self.lastTimeoutAt) > 3 {
+                    self.lastTimeoutAt = Date()
+                    self.knockedTower(timedOut: true)
+                }
+            }
+        }
+    }
+
+    // seconds left on the current turn, worked out from the shared start time
+    func turnSecondsLeft() -> Int {
+        guard let room = currentRoom, room.turnTimerSeconds > 0, room.turnStartedAt > 0 else { return 0 }
+        let serverNow = Date().timeIntervalSince1970 * 1000 + serverOffset
+        let elapsed = (serverNow - room.turnStartedAt) / 1000.0
+        let left = Double(room.turnTimerSeconds) - elapsed
+        return max(0, Int(left.rounded(.up)))
     }
     
     // MARK: - Local Player Initialization
@@ -186,6 +235,11 @@ class GameManager: ObservableObject {
                 let outPlayers = data["outPlayers"] as? [String] ?? []
                 let winCondition = data["winCondition"] as? String ?? "Survivor"
                 let turnTimerSeconds = data["turnTimerSeconds"] as? Int ?? 0
+                let lastKnockedBy = data["lastKnockedBy"] as? String ?? ""
+                let lastRoundWinner = data["lastRoundWinner"] as? String ?? ""
+                let turnStartedAt = (data["turnStartedAt"] as? Double) ?? 0
+                let lastEndReason = data["lastEndReason"] as? String ?? "knock"
+                let readyPlayers = data["readyPlayers"] as? [String] ?? []
 
                 var loadedScores: [String: Int] = [:]
                 if let scoresRaw = data["scores"] as? [String: Any] {
@@ -205,8 +259,16 @@ class GameManager: ObservableObject {
                     pointsToWin: pointsToWin,
                     outPlayers: outPlayers,
                     winCondition: winCondition,
-                    turnTimerSeconds: turnTimerSeconds
+                    turnTimerSeconds: turnTimerSeconds,
+                    lastKnockedBy: lastKnockedBy,
+                    lastRoundWinner: lastRoundWinner,
+                    turnStartedAt: turnStartedAt,
+                    lastEndReason: lastEndReason,
+                    readyPlayers: readyPlayers
                 )
+
+                // once everyone still in has readied up, the host starts the next round
+                self.maybeStartNextRound()
             }
         }
     }
@@ -232,7 +294,8 @@ class GameManager: ObservableObject {
                 "pointsToWin": settings.pointsToWin,
                 "outPlayers": [String](),
                 "winCondition": settings.winCondition,
-                "turnTimerSeconds": settings.turnTimerSeconds
+                "turnTimerSeconds": settings.turnTimerSeconds,
+                "turnStartedAt": ServerValue.timestamp()
             ])
     }
 
@@ -249,7 +312,10 @@ class GameManager: ObservableObject {
             index = (index + 1) % order.count
             tries += 1
         } while room.outPlayers.contains(order[index]) && tries < order.count
-        ref.child("rooms").child(code).child("currentTurn").setValue(order[index])
+        ref.child("rooms").child(code).updateChildValues([
+            "currentTurn": order[index],
+            "turnStartedAt": ServerValue.timestamp()
+        ])
     }
 
     // mark the current player as out for the rest of this round
@@ -262,12 +328,19 @@ class GameManager: ObservableObject {
         ref.child("rooms").child(code).child("outPlayers").setValue(outs)
     }
 
-    func knockedTower() {
+    func knockedTower(timedOut: Bool = false) {
         guard let code = currentRoomCode, let room = currentRoom else { return }
         let order = room.turnOrder
         guard !order.isEmpty else { return }
 
         let index = order.firstIndex(of: room.currentTurn) ?? 0
+        let knockerName = room.players[room.currentTurn]?.name ?? "Someone"
+
+        var updates: [String: Any] = [
+            "lastKnockedBy": knockerName,
+            "lastEndReason": timedOut ? "timeout" : "knock",
+            "readyPlayers": [String]()
+        ]
 
         if room.winCondition == "Elimination" {
             var outs = room.outPlayers
@@ -281,25 +354,82 @@ class GameManager: ObservableObject {
                 tries += 1
             } while outs.contains(order[nextIndex]) && tries < order.count
 
-            ref.child("rooms").child(code).updateChildValues([
-                "outPlayers": outs,
-                "currentTurn": order[nextIndex],
-                "round": room.round + 1
-            ])
+            let stillIn = order.filter { !outs.contains($0) }
+            let over = stillIn.count <= 1
+
+            updates["outPlayers"] = outs
+            updates["currentTurn"] = order[nextIndex]
+            updates["round"] = room.round + 1
+            updates["lastRoundWinner"] = ""
+            updates["gameState"] = over ? "results" : "roundOver"
         } else {
             let prevIndex = (index - 1 + order.count) % order.count
-            let winner = order[prevIndex]
+            let winnerId = order[prevIndex]
 
             var newScores = room.scores
-            newScores[winner] = (newScores[winner] ?? 0) + 1
+            newScores[winnerId] = (newScores[winnerId] ?? 0) + 1
+            let over = newScores.values.contains { $0 >= room.pointsToWin }
 
-            ref.child("rooms").child(code).updateChildValues([
-                "scores": newScores,
-                "round": room.round + 1,
-                "currentTurn": order.first ?? "",
-                "outPlayers": [String]()
-            ])
+            updates["scores"] = newScores
+            updates["round"] = room.round + 1
+            // next round starts with the player after whoever knocked it, so it rotates
+            updates["currentTurn"] = order[(index + 1) % order.count]
+            updates["outPlayers"] = [String]()
+            updates["lastRoundWinner"] = room.players[winnerId]?.name ?? ""
+            updates["gameState"] = over ? "results" : "roundOver"
         }
+
+        ref.child("rooms").child(code).updateChildValues(updates)
+    }
+
+    // move the whole room on to the next round
+    func nextRound() {
+        guard let code = currentRoomCode else { return }
+        ref.child("rooms").child(code).updateChildValues([
+            "gameState": "playing",
+            "turnStartedAt": ServerValue.timestamp(),
+            "readyPlayers": [String]()
+        ])
+    }
+
+    // this player says they're ready for the next round
+    func markReady() {
+        guard let code = currentRoomCode, let room = currentRoom, let id = localPlayer?.id else { return }
+        var ready = room.readyPlayers
+        if !ready.contains(id) {
+            ready.append(id)
+        }
+        ref.child("rooms").child(code).child("readyPlayers").setValue(ready)
+    }
+
+    // host checks if everyone still in has readied, and if so kicks off the next round
+    private func maybeStartNextRound() {
+        guard let room = currentRoom, room.gameState == "roundOver",
+              localPlayer?.isHost == true else { return }
+        let active = activePlayerIds
+        guard !active.isEmpty else { return }
+        if active.allSatisfy({ room.readyPlayers.contains($0) }) {
+            nextRound()
+        }
+    }
+
+    // reset everything and start a fresh game with the same players
+    func playAgain() {
+        guard let code = currentRoomCode, let room = currentRoom else { return }
+        var startScores: [String: Int] = [:]
+        for id in room.turnOrder {
+            startScores[id] = 0
+        }
+        ref.child("rooms").child(code).updateChildValues([
+            "scores": startScores,
+            "round": 1,
+            "currentTurn": room.turnOrder.first ?? "",
+            "outPlayers": [String](),
+            "lastKnockedBy": "",
+            "lastRoundWinner": "",
+            "gameState": "playing",
+            "turnStartedAt": ServerValue.timestamp()
+        ])
     }
 
     // Leave & Cleanup Logic

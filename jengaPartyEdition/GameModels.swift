@@ -52,4 +52,9 @@ struct GameRoom {
     var outPlayers: [String] = []  // ids of players that passed and are out this round
     var winCondition: String = "Survivor"
     var turnTimerSeconds: Int = 0
+    var lastKnockedBy: String = ""
+    var lastRoundWinner: String = ""
+    var turnStartedAt: Double = 0  // server time (ms) the current turn began
+    var lastEndReason: String = "knock"  // "knock" or "timeout"
+    var readyPlayers: [String] = []  // ids of players who tapped ready for the next round
 }

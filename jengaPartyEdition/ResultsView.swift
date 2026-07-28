@@ -76,11 +76,13 @@ struct ResultsView: View {
                     Text("Home").font(jFont(15)).foregroundColor(Color(hex: "cfd0e0"))
                         .frame(maxWidth: .infinity).padding(14)
                         .background(RoundedRectangle(cornerRadius: 16).fill(JColor.card))
-                        .onTapGesture { flow.restart() }
+                        .onTapGesture {
+                            manager.leaveRoom()
+                            flow.goHome()
+                        }
                     ChunkyButton(title: "Play Again ↺", action: {
-                        // start a brand new game with the same players
-                        gameState.startGame(players: gameState.players, pointsToWin: gameState.pointsToWin)
-                        flow.show(.game)
+                        // reset the room and take everyone back into a new game
+                        manager.playAgain()
                     })
                 }
             }

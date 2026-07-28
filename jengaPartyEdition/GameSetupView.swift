@@ -75,8 +75,6 @@ struct GameSetupView: View {
                             names = ["You", "Maya", "Leo", "Priya"]
                         }
                         gameState.startGame(players: names, pointsToWin: selectedPoints)
-
-                        flow.show(.game)
                     }
                 )
             }
