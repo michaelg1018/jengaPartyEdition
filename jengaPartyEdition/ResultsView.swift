@@ -15,7 +15,7 @@ struct ResultsView: View {
     
     @State private var hasRecordedResult = false // Guards for .onAppear potentially double counting result
 
-    // the winner's name, from the room scores if we have them
+    // winner name from the room
     private var winnerName: String {
         if manager.currentRoom != nil {
             return manager.championName
@@ -24,7 +24,7 @@ struct ResultsView: View {
         }
     }
 
-    // everyone's name + score, best first
+    // everyone sorted by score
     private var standingRows: [(String, Int)] {
         if let room = manager.currentRoom, !room.scores.isEmpty {
             let pairs = room.turnOrder.map { id in
@@ -81,7 +81,7 @@ struct ResultsView: View {
                             flow.goHome()
                         }
                     ChunkyButton(title: "Play Again ↺", action: {
-                        // reset the room and take everyone back into a new game
+                        // start a new game
                         manager.playAgain()
                     })
                 }

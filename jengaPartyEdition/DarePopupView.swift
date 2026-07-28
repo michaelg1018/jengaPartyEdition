@@ -67,10 +67,9 @@ struct DarePopupView: View {
                     .contentShape(Rectangle())
                     .onTapGesture {
                         timerHandle?.invalidate()
-                        // they passed so they are out, move on
+                        // they passed so they are out for the round, move on
                         gameState.passedDare()
                         manager.markOut()
-                        manager.advanceTurn()
                         flow.goTo(.game)
                     }
             }

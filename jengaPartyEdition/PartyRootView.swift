@@ -25,7 +25,7 @@ struct PartyRootView: View {
         .environmentObject(flow)
         .environmentObject(settings)
         .environmentObject(gameState)
-        // the room's phase moves everyone to the same screen at the same time
+        // keep everyone on the same screen
         .onChange(of: manager.currentRoom?.gameState) { _, phase in
             switch phase {
             case "playing":

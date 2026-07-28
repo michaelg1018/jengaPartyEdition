@@ -16,7 +16,7 @@ struct GameView: View {
         (manager.currentRoom?.turnTimerSeconds ?? 0) > 0
     }
 
-    // show the pull ui when it's my turn (or single device with no room yet)
+    // show the pull ui when its my turn
     private var showPull: Bool {
         manager.currentRoom == nil || manager.isMyTurn
     }

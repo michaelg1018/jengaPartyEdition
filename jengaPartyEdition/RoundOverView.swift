@@ -22,7 +22,7 @@ struct RoundOverView: View {
         activeIds.filter { manager.currentRoom?.readyPlayers.contains($0) ?? false }.count
     }
 
-    // the name + score for each player, from the room if we have one
+    // name and score for each player
     private var scoreRows: [(String, Int)] {
         if let room = manager.currentRoom, !room.scores.isEmpty {
             return room.turnOrder.map { id in
@@ -38,8 +38,8 @@ struct RoundOverView: View {
     private var isElimination: Bool {
         manager.currentRoom?.winCondition == "Elimination"
     }
-    private var timedOut: Bool {
-        manager.currentRoom?.lastEndReason == "timeout"
+    private var reason: String {
+        manager.currentRoom?.lastEndReason ?? "knock"
     }
     private var knockedBy: String {
         manager.currentRoom?.lastKnockedBy ?? gameState.lastKnockedBy
@@ -48,13 +48,13 @@ struct RoundOverView: View {
         manager.currentRoom?.lastRoundWinner ?? gameState.lastRoundWinner
     }
     private var topEmoji: String {
-        timedOut ? "⏰" : "💥"
+        reason == "attrition" ? "🏁" : "💥"
     }
     private var topLabel: String {
-        timedOut ? "TIME'S UP" : "TOWER DOWN"
+        reason == "attrition" ? "ROUND OVER" : "TOWER DOWN"
     }
     private var headline: String {
-        timedOut ? "\(knockedBy) ran out of time!" : "\(knockedBy) knocked it over!"
+        reason == "attrition" ? "\(roundWinner) wins the round!" : "\(knockedBy) knocked it over!"
     }
     private var cardName: String {
         isElimination ? knockedBy : roundWinner
@@ -64,7 +64,7 @@ struct RoundOverView: View {
     }
     private var cardSub: String {
         if isElimination {
-            return timedOut ? "ran out of time" : "knocked the tower over"
+            return reason == "attrition" ? "last one standing" : "knocked the tower over"
         }
         return "Round winner · +1 point"
     }

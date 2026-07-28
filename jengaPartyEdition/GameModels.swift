@@ -55,6 +55,6 @@ struct GameRoom {
     var lastKnockedBy: String = ""
     var lastRoundWinner: String = ""
     var turnStartedAt: Double = 0  // server time (ms) the current turn began
-    var lastEndReason: String = "knock"  // "knock" or "timeout"
+    var lastEndReason: String = "knock"  // knock or attrition
     var readyPlayers: [String] = []  // ids of players who tapped ready for the next round
 }

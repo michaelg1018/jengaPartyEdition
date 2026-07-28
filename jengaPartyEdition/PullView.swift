@@ -93,7 +93,7 @@ struct PullView: View {
         }
         .onDisappear { sensor.stop() }
         .onChange(of: manager.currentRoom?.currentTurn) { _, _ in
-            // if the turn moved on (e.g. my time ran out) send me back to watch
+            // turn moved on so go back to the game
             if manager.currentRoom?.gameState == "playing" && !manager.isMyTurn {
                 flow.goTo(.game)
             }
