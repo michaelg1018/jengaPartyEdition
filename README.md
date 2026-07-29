@@ -47,3 +47,7 @@ Jenga: Party Edition is a multiplayer party game for iOS built with SwiftUI. Pla
 | Settings (sound, haptics, sensitivity) | Zoe 65%, Michael 35% |
 | Background music | Jaylen 70%, Michael 30% |
 | Haptics | Jaylen 60%, Joaquin 40% |
+
+# Additional Comment
+
+We misunderstood the expectation regarding the presentation, thinking it should be brief and concise. This result in our presentation being barebone and lacking in details. We have amended our presentation slides to include what we would've demonstrated.
